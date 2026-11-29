@@ -988,12 +988,13 @@
 
   <script>
     // =========================================================================
-    // DÁN ĐƯỜNG DẪN WEB APP CỦA GOOGLE APPS SCRIPT VÀO DÒNG BÊN DƯỚI:
+    // ĐƯỜNG DẪN WEB APP CỦA GOOGLE APPS SCRIPT:
     // =========================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEfG5XFT4cZKm1Opp9VMNqlQx2hFqs0i5mLkfsuoRAMSOWhFKPZ7CgPEDx0jccJnwOLg/exec"; 
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEfG5XFT4cZKm1Opp9VMNqlQx2hFqs0i5mLkfsuoRAMSOWhFKPZ7CgPEDx0jccJnwOLg/exec";
 
-    // Cấu hình giới hạn bình chọn trên mỗi thiết bị (true = mỗi máy chỉ bình chọn 1 lần/thí sinh; false = không giới hạn)
-    const LIMIT_ONE_VOTE_PER_CANDIDATE = true;
+    // Cấu hình giới hạn bình chọn trên mỗi thiết bị:
+    // false = 1 thiết bị bình chọn nhiều lần không giới hạn
+    const LIMIT_ONE_VOTE_PER_CANDIDATE = false;
 
     let currentVotes = {
       PCT026003: 0,
@@ -1013,8 +1014,9 @@
       return id;
     }
 
-    // Lấy danh sách đã bình chọn trên thiết bị này
+    // Lấy danh sách đã bình chọn trên thiết bị này (chỉ dùng khi bật giới hạn)
     function getVotedList() {
+      if (!LIMIT_ONE_VOTE_PER_CANDIDATE) return [];
       try {
         return JSON.parse(localStorage.getItem("pct_2026_voted_list") || "[]");
       } catch {
@@ -1023,6 +1025,7 @@
     }
 
     function markAsVoted(sbd) {
+      if (!LIMIT_ONE_VOTE_PER_CANDIDATE) return;
       const list = getVotedList();
       if (!list.includes(sbd)) {
         list.push(sbd);
@@ -1084,7 +1087,7 @@
       document.getElementById("barPctFemale").textContent = formatPercentVN(displayPct1);
       document.getElementById("barPctMale").textContent = formatPercentVN(displayPct2);
 
-      // Cập nhật trạng thái nút bình chọn
+      // Cập nhật trạng thái nút bình chọn (luôn cho phép bình chọn tiếp khi LIMIT_ONE_VOTE_PER_CANDIDATE = false)
       const votedList = getVotedList();
       ["PCT026003", "PCT026004"].forEach(sbd => {
         const btn = document.getElementById("btn-" + sbd);
@@ -1092,6 +1095,10 @@
           btn.disabled = true;
           btn.classList.add("voted");
           btn.innerHTML = "✓ Đã bình chọn";
+        } else {
+          btn.disabled = false;
+          btn.classList.remove("voted");
+          btn.innerHTML = "★ Bình chọn ngay";
         }
       });
 
