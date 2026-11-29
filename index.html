@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Bình Chọn - Nét Đẹp Học Đường 2026 | THPT Chuyên Phan Chu Trinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0b192c;
+      --navy-main: #132a4a;
+      --navy-soft: #1e3e68;
+      --gold-accent: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-page: #f0f4f9;
+      --card-glass: rgba(255, 255, 255, 0.92);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: rgba(19, 42, 74, 0.12);
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: radial-gradient(circle at top right, #e2ebf7 0%, #f4f7fb 45%, #e8eff8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-main) 55%, var(--navy-soft) 100%);
+      color: #fff;
+      padding: 40px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 16px 40px rgba(11, 25, 44, 0.22);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+      top: -160px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      bottom: -140px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #ffffff, #f8e7b0, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 2.2vw, 16px);
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+
+    .status-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sync-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .sync-pill.online {
+      background: rgba(22, 163, 74, 0.25);
+      border-color: rgba(134, 239, 172, 0.55);
+      color: #bbf7d0;
+    }
+
+    .sync-pill.syncing {
+      background: rgba(217, 119, 6, 0.28);
+      border-color: rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: -34px auto 48px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Live Leaderboard Summary Card */
+    .stats-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 22px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(19, 42, 74, 0.08);
+      margin-bottom: 28px;
+    }
+
+    .stats-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stats-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-votes-badge {
+      background: var(--navy-main);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .progress-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .progress-item {
+      background: #f8fafd;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--navy-main);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-main), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Candidate Grid */
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    @media (max-width: 920px) {
+      .candidates-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .candidate-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 36px rgba(19, 42, 74, 0.09);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .candidate-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(19, 42, 74, 0.14);
+    }
+
+    .card-banner {
+      background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-soft) 100%);
+      padding: 24px 24px 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+
+    .avatar-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(212,175,55,0.28));
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .avatar-circle span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .candidate-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sbd-tag {
+      display: inline-block;
+      background: var(--gold-accent);
+      color: var(--navy-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .candidate-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .candidate-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .card-body {
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quick-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafd;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .spec-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-item strong {
+      font-size: 13.5px;
+      color: var(--navy-main);
+    }
+
+    .info-section h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-section h4::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      background: var(--gold-accent);
+      border-radius: 4px;
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: grid;
+      gap: 5px;
+    }
+
+    .info-list li strong {
+      color: var(--navy-main);
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #f8fafd 0%, #eef4fb 100%);
+      border-left: 3.5px solid var(--gold-accent);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--navy-main);
+    }
+
+    /* Expandable Full Bio */
+    .details-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .details-panel.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .details-panel p {
+      font-size: 13.5px;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .achievements-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Card Footer Actions */
+    .card-footer {
+      padding: 16px 24px 22px;
+      background: #f8fafd;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vote-counter {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vote-counter span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .vote-counter strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-main);
+      line-height: 1.2;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      background: #eef3fa;
+    }
+
+    .btn-vote {
+      background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-soft) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(19, 42, 74, 0.22);
+    }
+
+    .btn-vote:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(19, 42, 74, 0.3);
+    }
+
+    .btn-vote.voted {
+      background: var(--success);
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+    }
+
+    /* Custom In-page Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(11, 25, 44, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card h3 {
+      color: var(--navy-main);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--navy-main);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.28);
+      border-left: 4px solid var(--gold-accent);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1100;
+      max-width: calc(100vw - 44px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 12px 16px 32px;
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 32px 16px 54px;
+      }
+      .card-banner {
+        padding: 18px;
+        gap: 14px;
+      }
+      .avatar-circle {
+        width: 64px;
+        height: 64px;
+        font-size: 19px;
+      }
+      .candidate-name {
+        font-size: 18.5px;
+      }
+      .card-body, .card-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="school-badge">Trường THPT Chuyên Phan Chu Trinh</div>
+    <h1>NÉT ĐẸP HỌC ĐƯỜNG 2026</h1>
+    <p class="hero-sub">Cổng bình chọn trực tuyến Thí sinh được yêu thích nhất — Tỏa sáng tri thức, bản lĩnh và thanh xuân học trò</p>
+    <div class="status-bar">
+      <button id="syncStatusPill" class="sync-pill" onclick="openSyncModal()">
+        <span class="dot"></span>
+        <span id="syncStatusText">Chưa kết nối Google Sheets (Bấm để cài)</span>
+      </button>
+      <button class="sync-pill" onclick="fetchVotes(true)">↻ Cập nhật phiếu bầu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bảng tổng hợp tỷ lệ bình chọn trực tuyến -->
+    <section class="stats-card">
+      <div class="stats-header">
+        <div class="stats-title">📊 Thống kê bình chọn trực tuyến</div>
+        <div class="total-votes-badge" id="totalVotesBadge">Tổng cộng: 0 lượt bình chọn</div>
+      </div>
+      <div class="progress-list" id="leaderboardBars"></div>
+    </section>
+
+    <!-- Danh sách hồ sơ thí sinh -->
+    <section class="candidates-grid" id="candidatesGrid"></section>
+  </main>
+
+  <footer>
+    Cổng bình chọn Nét Đẹp Học Đường 2026 • Trường THPT Chuyên Phan Chu Trinh
+  </footer>
+
+  <!-- Modal xác nhận bình chọn -->
+  <div class="modal-overlay" id="confirmVoteModal">
+    <div class="modal-card">
+      <h3>Xác nhận bình chọn</h3>
+      <p id="confirmVoteMessage">Bạn muốn bình chọn cho thí sinh này?</p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('confirmVoteModal')">Hủy</button>
+        <button class="btn btn-vote" id="confirmVoteBtn">Xác nhận bình chọn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal cấu hình Google Apps Script -->
+  <div class="modal-overlay" id="syncModal">
+    <div class="modal-card">
+      <h3>Kết nối đồng bộ phiếu bầu trực tuyến</h3>
+      <p>Dán đường link Web App của Google Apps Script để đồng bộ số phiếu bầu theo thời gian thực trên mọi thiết bị:</p>
+      <input type="text" id="syncUrlInput" class="modal-input" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('syncModal')">Đóng</button>
+        <button class="btn btn-vote" onclick="saveSyncUrl()">Lưu kết nối</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Dán sẵn link Web App Apps Script của bạn vào đây để mở web trên mọi máy là tự đồng bộ luôn:
+    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxJaG14lAsrJ9ZmE-3BzHqbhbvCId3C38OHVueEEQkCmQ_9PLKsanLiQP6HVJNXuc8Yug/exec";
+
+    const CANDIDATES = [
+      {
+        id: "PCT026001",
+        order: "01",
+        name: "Nguyễn Minh Anh",
+        initials: "MA",
+        gender: "Nữ",
+        dob: "15/08/2009",
+        school: "THPT Chuyên Phan Chu Trinh",
+        className: "11 Anh 1 · Khối 11",
+        height: "165 cm",
+        weight: "48 kg",
+        hometown: "Đà Nẵng",
+        talent: "Múa đương đại, dẫn chương trình",
+        hobbies: "Đọc sách, du lịch, nhiếp ảnh, tham gia hoạt động cộng đồng",
+        favoriteSubjects: "Ngữ văn và Tiếng Anh",
+        intro: [
+          "Xin chào mọi người! Mình là Nguyễn Minh Anh, hiện đang là học sinh lớp 11 Anh 1, Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là một người vui vẻ, hòa đồng và luôn yêu thích việc khám phá những điều mới mẻ. Đối với mình, những năm tháng học trò không chỉ là hành trình tiếp thu tri thức mà còn là khoảng thời gian quý giá để trải nghiệm, trưởng thành và tạo nên những kỷ niệm đáng nhớ.",
+          "Ngoài việc học tập, mình thường xuyên tham gia các hoạt động văn nghệ, phong trào Đoàn trường và chương trình thiện nguyện. Mình đặc biệt yêu thích nghệ thuật múa bởi đó là cách giúp mình thể hiện cảm xúc, cá tính và sự tự tin của bản thân."
+        ],
+        viewpoint: [
+          "Theo mình, nét đẹp học đường không đơn thuần được đánh giá qua ngoại hình hay phong cách ăn mặc. Đó còn là vẻ đẹp của tri thức, sự tự tin, lòng nhân ái và cách mỗi người đối xử với những người xung quanh.",
+          "Một nữ sinh đẹp là người biết yêu thương bản thân, tôn trọng mọi người, có ước mơ và không ngừng nỗ lực để hoàn thiện chính mình."
+        ],
+        achievements: [
+          "Đạt danh hiệu Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Văn nghệ học đường cấp trường năm 2025.",
+          "Thành viên Ban Văn nghệ Đoàn trường.",
+          "Tham gia chương trình Tiếp sức đến trường năm 2025.",
+          "Giải Khuyến khích cuộc thi Đại sứ Văn hóa đọc cấp trường."
+        ],
+        message: "Thanh xuân là hành trình tỏa sáng theo cách riêng của mỗi người. Hãy để tri thức làm nền tảng, sự tự tin làm sức mạnh và lòng nhân ái làm nên vẻ đẹp đích thực."
+      },
+      {
+        id: "PCT026002",
+        order: "02",
+        name: "Trần Quốc Bảo",
+        initials: "QB",
+        gender: "Nam",
+        dob: "22/03/2009",
+        school: "THPT Chuyên Phan Chu Trinh",
+        className: "12 Sinh 1 · Khối 12",
+        height: "178 cm",
+        weight: "65 kg",
+        hometown: "Đà Nẵng",
+        talent: "Chơi guitar, bóng rổ",
+        hobbies: "Thể thao, âm nhạc, công nghệ, hoạt động tình nguyện",
+        favoriteSubjects: "Toán và Sinh học",
+        intro: [
+          "Xin chào! Mình là Trần Quốc Bảo, học sinh lớp 12 Sinh 1, Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là người năng động, thân thiện và luôn sẵn sàng thử sức với những trải nghiệm mới. Mình tin rằng mỗi người đều có một màu sắc riêng và điều quan trọng là biết phát huy thế mạnh của bản thân để tạo ra những giá trị tích cực.",
+          "Trong học tập, mình luôn đặt tinh thần trách nhiệm và sự kiên trì lên hàng đầu. Ngoài giờ học, mình dành thời gian cho bóng rổ, âm nhạc và các hoạt động ngoại khóa. Đặc biệt, mình rất yêu thích những chương trình thiện nguyện bởi chúng giúp mình hiểu hơn về sự sẻ chia và tinh thần trách nhiệm với cộng đồng."
+        ],
+        viewpoint: [
+          "Mình nghĩ rằng vẻ đẹp của một nam sinh không chỉ thể hiện ở sự chỉn chu, phong thái tự tin mà còn nằm ở bản lĩnh, sự tử tế và tinh thần cầu tiến.",
+          "Một người trẻ thực sự cuốn hút là người biết đặt mục tiêu, dám vượt qua thử thách và luôn sẵn lòng giúp đỡ những người xung quanh."
+        ],
+        achievements: [
+          "Đạt danh hiệu Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba giải bóng rổ học sinh cấp trường năm 2025.",
+          "Thành viên Câu lạc bộ Thể thao học đường.",
+          "Tham gia chương trình Mùa hè xanh năm 2025.",
+          "Thành viên Ban Truyền thông một số hoạt động ngoại khóa của trường."
+        ],
+        message: "Vẻ đẹp của tuổi trẻ không nằm ở việc chúng ta hoàn hảo đến đâu, mà ở cách chúng ta không ngừng cố gắng, dám khác biệt và sống có ích mỗi ngày."
+      }
+    ];
+
+    let votes = { PCT026001: 0, PCT026002: 0 };
+    let userVotedIds = JSON.parse(localStorage.getItem("pct2026_voted_ids") || "[]");
+    let syncUrl = localStorage.getItem("pct2026_sync_url") || DEFAULT_SYNC_URL;
+    let pendingVoteCandidateId = null;
+
+    // Khôi phục số phiếu lưu tạm nếu chưa nối mạng
+    const cachedVotes = localStorage.getItem("pct2026_votes_cache");
+    if (cachedVotes) {
+      try {
+        votes = { ...votes, ...JSON.parse(cachedVotes) };
+      } catch (e) {}
+    }
+
+    function formatNumberVN(num) {
+      return Number(num || 0).toLocaleString("vi-VN");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function setSyncState(type, text) {
+      const pill = document.getElementById("syncStatusPill");
+      const label = document.getElementById("syncStatusText");
+      pill.className = "sync-pill " + type;
+      label.textContent = text;
+    }
+
+    function renderLeaderboard() {
+      const total = CANDIDATES.reduce((sum, c) => sum + (votes[c.id] || 0), 0);
+      document.getElementById("totalVotesBadge").textContent = `Tổng cộng: ${formatNumberVN(total)} lượt bình chọn`;
+
+      const container = document.getElementById("leaderboardBars");
+      container.innerHTML = CANDIDATES.map(c => {
+        const count = votes[c.id] || 0;
+        const pct = total > 0 ? ((count / total) * 100).toFixed(1).replace(".", ",") : "0";
+        const pctWidth = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="progress-item">
+            <div class="progress-top">
+              <span>${c.order}. ${c.name} (${c.id})</span>
+              <span>${formatNumberVN(count)} phiếu (${pct}%)</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: ${pctWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCandidates() {
+      const grid = document.getElementById("candidatesGrid");
+      grid.innerHTML = CANDIDATES.map(c => {
+        const isVoted = userVotedIds.includes(c.id);
+        const count = votes[c.id] || 0;
+        return `
+          <article class="candidate-card">
+            <div class="card-banner">
+              <div class="avatar-circle">
+                ${c.initials}
+                <span>SBD ${c.order}</span>
+              </div>
+              <div class="candidate-head-info">
+                <div class="sbd-tag">SBD: ${c.id}</div>
+                <h2 class="candidate-name">${c.name.toUpperCase()}</h2>
+                <div class="candidate-meta">Lớp ${c.className} • Ngày sinh: ${c.dob}</div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="quick-specs">
+                <div class="spec-item">
+                  <small>Chiều cao</small>
+                  <strong>${c.height}</strong>
+                </div>
+                <div class="spec-item">
+                  <small>Cân nặng</small>
+                  <strong>${c.weight}</strong>
+                </div>
+                <div class="spec-item">
+                  <small>Quê quán</small>
+                  <strong>${c.hometown}</strong>
+                </div>
+              </div>
+
+              <div class="info-section">
+                <h4>Thông tin nổi bật</h4>
+                <ul class="info-list">
+                  <li><strong>Giới tính:</strong> ${c.gender}</li>
+                  <li><strong>Tài năng:</strong> ${c.talent}</li>
+                  <li><strong>Sở thích:</strong> ${c.hobbies}</li>
+                  <li><strong>Môn học yêu thích:</strong> ${c.favoriteSubjects}</li>
+                </ul>
+              </div>
+
+              <div class="info-section">
+                <h4>Thông điệp dự thi</h4>
+                <div class="quote-box">“${c.message}”</div>
+              </div>
+
+              <div class="details-panel" id="details-${c.id}">
+                <div class="info-section">
+                  <h4>Giới thiệu bản thân</h4>
+                  ${c.intro.map(p => `<p style="margin-bottom: 6px;">${p}</p>`).join("")}
+                </div>
+
+                <div class="info-section">
+                  <h4>Quan điểm về vẻ đẹp học đường</h4>
+                  ${c.viewpoint.map(p => `<p style="margin-bottom: 6px;">${p}</p>`).join("")}
+                </div>
+
+                <div class="info-section">
+                  <h4>Thành tích & hoạt động nổi bật</h4>
+                  <ul class="achievements-list">
+                    ${c.achievements.map(a => `<li>${a}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="vote-counter">
+                <span>Số lượt bình chọn</span>
+                <strong id="count-${c.id}">${formatNumberVN(count)}</strong>
+              </div>
+              <div class="action-btns">
+                <button class="btn btn-outline" onclick="toggleDetails('${c.id}', this)">Xem hồ sơ chi tiết</button>
+                <button class="btn btn-vote ${isVoted ? "voted" : ""}" onclick="requestVote('${c.id}')">
+                  ${isVoted ? "✓ Đã bình chọn" : "♥ Bình chọn ngay"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleDetails(id, btn) {
+      const panel = document.getElementById(`details-${id}`);
+      const isOpen = panel.classList.toggle("open");
+      btn.textContent = isOpen ? "Thu gọn hồ sơ" : "Xem hồ sơ chi tiết";
+    }
+
+    function requestVote(candidateId) {
+      if (userVotedIds.includes(candidateId)) {
+        showToast("Bạn đã bình chọn cho thí sinh này rồi!");
+        return;
+      }
+      const candidate = CANDIDATES.find(c => c.id === candidateId);
+      pendingVoteCandidateId = candidateId;
+      document.getElementById("confirmVoteMessage").textContent =
+        `Xác nhận gửi 1 lượt bình chọn cho thí sinh ${candidate.name} (${candidate.id} - Lớp ${candidate.className})?`;
+      document.getElementById("confirmVoteModal").classList.add("show");
+    }
+
+    document.getElementById("confirmVoteBtn").addEventListener("click", async () => {
+      if (!pendingVoteCandidateId) return;
+      const id = pendingVoteCandidateId;
+      closeModal("confirmVoteModal");
+
+      // Cập nhật giao diện ngay lập tức
+      votes[id] = (votes[id] || 0) + 1;
+      userVotedIds.push(id);
+      localStorage.setItem("pct2026_voted_ids", JSON.stringify(userVotedIds));
+      localStorage.setItem("pct2026_votes_cache", JSON.stringify(votes));
+      renderLeaderboard();
+      renderCandidates();
+
+      if (!syncUrl) {
+        showToast("Đã ghi nhận bình chọn trên thiết bị này!");
+        return;
+      }
+
+      try {
+        setSyncState("syncing", "Đang gửi phiếu bầu...");
+        await fetch(syncUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "vote", candidateId: id })
+        });
+        setSyncState("online", "Đã đồng bộ trực tuyến");
+        showToast("Bình chọn thành công & đã đồng bộ trực tuyến!");
+        setTimeout(() => fetchVotes(false), 1200);
+      } catch (e) {
+        setSyncState("", "Lỗi đồng bộ (đã lưu tạm)");
+        showToast("Đã lưu phiếu bầu cục bộ, sẽ thử đồng bộ lại sau.");
+      }
+    });
+
+    async function fetchVotes(notify = false) {
+      if (!syncUrl) {
+        setSyncState("", "Chưa kết nối Google Sheets (Bấm để cài)");
+        return;
+      }
+      try {
+        setSyncState("syncing", "Đang tải số phiếu...");
+        const res = await fetch(syncUrl);
+        const json = await res.json();
+        if (json && json.votes) {
+          votes = { ...votes, ...json.votes };
+          localStorage.setItem("pct2026_votes_cache", JSON.stringify(votes));
+          renderLeaderboard();
+          renderCandidates();
+        }
+        setSyncState("online", "Đã đồng bộ trực tuyến");
+        if (notify) showToast("Đã cập nhật số phiếu mới nhất!");
+      } catch (err) {
+        setSyncState("", "Không kết nối được link đồng bộ");
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById("syncUrlInput").value = syncUrl;
+      document.getElementById("syncModal").classList.add("show");
+    }
+
+    function saveSyncUrl() {
+      const val = document.getElementById("syncUrlInput").value.trim();
+      syncUrl = val;
+      localStorage.setItem("pct2026_sync_url", val);
+      closeModal("syncModal");
+      if (syncUrl) {
+        fetchVotes(true);
+      } else {
+        setSyncState("", "Chưa kết nối Google Sheets (Bấm để cài)");
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    // Khởi tạo & tự động làm mới mỗi 10 giây
+    renderLeaderboard();
+    renderCandidates();
+    if (syncUrl) {
+      fetchVotes(false);
+    }
+    setInterval(() => {
+      if (syncUrl) fetchVotes(false);
+    }, 10000);
+  </script>
+</body>
+</html>
