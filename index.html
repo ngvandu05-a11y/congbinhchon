@@ -6,7 +6,7 @@
   <title>Cổng Bình Chọn — Nét Đẹp Học Đường 2026 | THPT Chuyên Phan Chu Trinh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy-950: #050d1a;
@@ -14,14 +14,15 @@
       --navy-800: #112240;
       --navy-700: #1d3557;
       --navy-600: #2a4d7d;
+      --gold-300: #fde68a;
       --gold-400: #f6d365;
       --gold-500: #d4af37;
       --gold-600: #b8860b;
       --cyan-400: #64ffda;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --glass-bg: rgba(17, 34, 64, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-bg: rgba(17, 34, 64, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
       --radius-lg: 22px;
       --radius-md: 14px;
       --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -33,6 +34,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       background: radial-gradient(circle at top right, #16325c 0%, var(--navy-900) 45%, var(--navy-950) 100%);
@@ -42,7 +47,6 @@
       overflow-x: hidden;
     }
 
-    /* Hiệu ứng ánh sáng nền */
     .bg-glow {
       position: fixed;
       width: 480px;
@@ -50,87 +54,382 @@
       border-radius: 50%;
       filter: blur(130px);
       z-index: -1;
-      opacity: 0.25;
+      opacity: 0.22;
       pointer-events: none;
     }
     .glow-1 { top: -120px; left: -100px; background: #3b82f6; }
     .glow-2 { bottom: -150px; right: -100px; background: var(--gold-500); }
 
     .container {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      padding: 24px 20px 64px;
     }
 
-    /* Header */
-    header {
-      text-align: center;
-      padding: 34px 24px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      margin-bottom: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    /* 1. BANNER CUỘC THI CHUYÊN NGHIỆP */
+    .hero-banner {
       position: relative;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      border: 1px solid rgba(246, 211, 101, 0.28);
+      background: var(--navy-800);
+      margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
-    header::before {
+    .hero-banner::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 4px;
+      z-index: 4;
       background: linear-gradient(90deg, transparent, var(--gold-400), var(--cyan-400), var(--gold-400), transparent);
     }
 
-    .school-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-400);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(115deg, rgba(5, 13, 26, 0.93) 0%, rgba(10, 25, 47, 0.8) 52%, rgba(5, 13, 26, 0.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='520' viewBox='0 0 1200 520'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='78%25' cy='28%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23d4af37' stop-opacity='0.3'/%3E%3Cstop offset='100%25' stop-color='%230a192f' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='20%25' cy='80%25' r='45%25'%3E%3Cstop offset='0%25' stop-color='%2364ffda' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%230a192f' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='520' fill='%230b1e3b'/%3E%3Crect width='1200' height='520' fill='url(%23g1)'/%3E%3Crect width='1200' height='520' fill='url(%23g2)'/%3E%3Cg stroke='%23f6d365' stroke-opacity='0.1' fill='none'%3E%3Ccircle cx='960' cy='150' r='170'/%3E%3Ccircle cx='960' cy='150' r='230'/%3E%3Cpath d='M0 430 Q320 350 640 430 T1200 410'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      transition: transform 0.6s ease;
     }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.85rem, 4vw, 2.85rem);
+    .hero-banner:hover .hero-bg-layer {
+      transform: scale(1.02);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logos-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 15px 6px 7px;
+      border-radius: 999px;
+      background: rgba(5, 13, 26, 0.78);
+      border: 1px solid rgba(246, 211, 101, 0.42);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-frame {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0a254f;
+    }
+
+    .logo-label {
+      font-size: 0.83rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #ffffff 20%, var(--gold-400) 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
+      color: var(--gold-300);
       letter-spacing: 0.02em;
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      max-width: 680px;
-      margin: 0 auto 20px;
+    .voting-window-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(100, 255, 218, 0.08));
+      border: 1px solid rgba(246, 211, 101, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 0 14px rgba(246, 211, 101, 0.1);
+      color: var(--gold-300);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
-    /* Thanh trạng thái đồng bộ trực tuyến */
-    .sync-bar {
+    .voting-window-pill .window-accent {
+      color: var(--cyan-400);
+      font-weight: 800;
+    }
+
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1.02fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contest-title-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .contest-kicker {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan-400);
+      margin-bottom: 6px;
+    }
+
+    h1.contest-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #fff3c4 28%,
+        var(--gold-400) 48%,
+        var(--cyan-400) 68%,
+        #ffffff 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 6px 22px rgba(246, 211, 101, 0.25));
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .title-underline {
+      height: 3px;
+      width: 140px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-400), var(--cyan-400), transparent);
+      box-shadow: 0 0 12px rgba(246, 211, 101, 0.45);
+    }
+
+    .slogan {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      font-style: italic;
+      margin-bottom: 20px;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: rgba(5, 13, 26, 0.55);
-      padding: 10px 18px;
+      gap: 12px;
+    }
+
+    .btn-explore {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      text-decoration: none;
+      padding: 12px 24px;
       border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.36);
+      transition: var(--transition);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.52);
+    }
+
+    .btn-secondary-nav {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 211, 101, 0.38);
+      color: var(--gold-300);
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+
+    .btn-secondary-nav:hover {
+      background: rgba(246, 211, 101, 0.16);
+      color: #ffffff;
+    }
+
+    /* ĐỒNG HỒ ĐẾM NGƯỢC */
+    .countdown-box {
+      position: relative;
+      background: linear-gradient(155deg, rgba(17, 34, 64, 0.86), rgba(5, 13, 26, 0.92));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(246, 211, 101, 0.45);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-300);
+    }
+
+    .countdown-status-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(74, 222, 128, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+    }
+
+    .countdown-status-badge.closed {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.5);
+      box-shadow: none;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-unit-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(29, 53, 87, 0.55) 0%, rgba(5, 13, 26, 0.95) 100%);
+      border: 1px solid rgba(246, 211, 101, 0.25);
+      border-radius: 14px;
+      padding: 12px 6px 10px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-unit-card::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 44%;
+      height: 1px;
+      background: rgba(5, 13, 26, 0.75);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .time-val {
+      display: block;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.35rem, 2.3vw, 1.78rem);
+      font-weight: 800;
+      color: var(--cyan-400);
+      line-height: 1.15;
+      text-shadow: 0 0 16px rgba(100, 255, 218, 0.28);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .time-val.tick-pop {
+      transform: scale(1.12);
+      color: var(--gold-300);
+    }
+
+    .time-lbl {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .countdown-deadline-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-deadline-note strong {
+      color: #e2e8f0;
+    }
+
+    .hero-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
     }
 
     .live-indicator {
@@ -174,15 +473,15 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Bảng tỷ lệ bình chọn tổng quan */
+    /* BẢNG XẾP HẠNG TRỰC TIẾP */
     .scoreboard {
       background: var(--glass-bg);
       backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 22px 26px;
-      margin-bottom: 30px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      padding: 24px 26px;
+      margin-bottom: 32px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     .scoreboard-header {
@@ -190,17 +489,33 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .scoreboard-title {
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1.08rem;
       color: var(--gold-400);
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .scoreboard-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .last-sync-chip {
+      background: rgba(5, 13, 26, 0.55);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
     }
 
     .total-votes-badge {
@@ -213,48 +528,287 @@
       font-size: 0.9rem;
     }
 
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    .progress-track {
-      height: 16px;
-      background: rgba(5, 13, 26, 0.8);
+    @media (max-width: 820px) {
+      .top3-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rank-item {
+      background: rgba(5, 13, 26, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .rank-item.rank-1 {
+      border-color: rgba(246, 211, 101, 0.55);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(5, 13, 26, 0.55));
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .medal-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .rank-1 .medal-badge {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--navy-950);
+    }
+
+    .rank-2 .medal-badge {
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      color: var(--navy-950);
+    }
+
+    .rank-3 .medal-badge {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #ffffff;
+    }
+
+    .rank-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .rank-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .rank-votes {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--cyan-400);
+    }
+
+    .rank-pct {
+      font-size: 0.78rem;
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .chart-section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .chart-bars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 225px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 600px) {
+      .chart-row {
+        grid-template-columns: 132px 1fr 64px;
+        font-size: 0.78rem;
+      }
+    }
+
+    .chart-label {
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chart-track {
+      height: 10px;
+      background: rgba(5, 13, 26, 0.75);
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .chart-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-female { background: linear-gradient(90deg, #ec4899, #f472b6); }
+    .fill-male { background: linear-gradient(90deg, #3b82f6, #64ffda); }
+
+    .chart-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--gold-400);
+    }
+
+    @keyframes voteBump {
+      0% { transform: scale(1); color: var(--cyan-400); }
+      45% { transform: scale(1.22); color: var(--gold-400); text-shadow: 0 0 14px rgba(246, 211, 101, 0.65); }
+      100% { transform: scale(1); color: var(--cyan-400); }
+    }
+
+    .vote-bump {
+      display: inline-block;
+      animation: voteBump 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* THANH LỌC & TÌM KIẾM THÍ SINH */
+    .section-heading-bar {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading-bar h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .section-heading-bar p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--glass-bg);
       border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 24px;
     }
 
-    .progress-female {
-      background: linear-gradient(90deg, #ec4899, #f43f5e);
-      height: 100%;
-      width: 50%;
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .progress-male {
-      background: linear-gradient(90deg, #3b82f6, #06b6d4);
-      height: 100%;
-      width: 50%;
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .filter-btn {
+      background: rgba(5, 13, 26, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    /* Lưới thẻ thí sinh */
+    .filter-btn:hover {
+      border-color: var(--gold-400);
+      color: var(--gold-300);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      border-color: transparent;
+    }
+
+    .search-input {
+      background: rgba(5, 13, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      min-width: 240px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 3px rgba(246, 211, 101, 0.15);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
     .candidates-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      gap: 24px;
+      margin-bottom: 42px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .candidates-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .empty-filter-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--glass-bg);
+      border: 1px dashed rgba(246, 211, 101, 0.35);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
     }
 
     .candidate-card {
@@ -266,43 +820,47 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: var(--transition);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
     }
 
     .candidate-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(212, 175, 55, 0.45);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48);
     }
 
     .card-banner {
-      padding: 26px 26px 22px;
+      padding: 20px 22px 18px;
       position: relative;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       border-bottom: 1px solid var(--glass-border);
     }
 
     .card-banner.female {
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.22) 0%, rgba(17, 34, 64, 0.4) 100%);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(17, 34, 64, 0.45) 100%);
     }
 
     .card-banner.male {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.24) 0%, rgba(17, 34, 64, 0.4) 100%);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22) 0%, rgba(17, 34, 64, 0.45) 100%);
     }
 
-    /* Khung Avatar */
     .avatar-wrapper {
-      width: 112px;
-      height: 112px;
+      width: 102px;
+      height: 102px;
       border-radius: 50%;
-      padding: 4px;
+      padding: 3.5px;
       background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
       flex-shrink: 0;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       position: relative;
+      transition: transform 0.35s ease;
+    }
+
+    .candidate-card:hover .avatar-wrapper {
+      transform: scale(1.04);
     }
 
     .avatar-inner {
@@ -311,20 +869,16 @@
       border-radius: 50%;
       background: var(--navy-800);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      color: var(--gold-400);
-      font-weight: 700;
-      font-size: 1.4rem;
-      text-align: center;
     }
 
     .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -336,27 +890,28 @@
       background: var(--navy-950);
       color: var(--gold-400);
       border: 1px solid var(--gold-500);
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
     }
 
     .candidate-header-info {
       flex: 1;
+      min-width: 0;
     }
 
     .gender-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .gender-tag.female {
@@ -372,93 +927,130 @@
     }
 
     .candidate-name {
-      font-size: 1.42rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.25;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .candidate-class {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--gold-400);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .quick-metrics {
+    .talent-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      gap: 5px;
     }
 
-    /* Khu vực thống kê phiếu của từng thí sinh */
+    .talent-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--cyan-400);
+      background: rgba(100, 255, 218, 0.09);
+      border: 1px solid rgba(100, 255, 218, 0.26);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .vote-box {
-      padding: 18px 26px;
-      background: rgba(5, 13, 26, 0.45);
+      padding: 14px 22px;
+      background: rgba(5, 13, 26, 0.48);
       border-bottom: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .vote-counter-group {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 7px;
     }
 
     .vote-number {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--cyan-400);
       line-height: 1;
     }
 
     .vote-unit {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
     .vote-percent {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--gold-400);
       background: rgba(212, 175, 55, 0.14);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-detail {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-detail:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold-400);
+      color: var(--gold-300);
     }
 
     .btn-vote {
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
       color: var(--navy-950);
       border: none;
-      padding: 12px 24px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
     }
 
     .btn-vote:hover:not(:disabled) {
       transform: scale(1.04);
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.48);
     }
 
     .btn-vote:disabled {
-      opacity: 0.65;
+      opacity: 0.58;
       cursor: not-allowed;
       transform: none;
+      box-shadow: none;
     }
 
     .btn-vote.voted {
@@ -467,133 +1059,341 @@
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     }
 
-    /* Nội dung hồ sơ chi tiết */
     .card-body {
-      padding: 24px 26px 28px;
+      padding: 18px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 14px;
       flex: 1;
     }
 
     .motto-banner {
       background: rgba(255, 255, 255, 0.04);
       border-left: 3px solid var(--gold-400);
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
       font-style: italic;
       color: #e2e8f0;
-      font-size: 0.94rem;
+      font-size: 0.89rem;
     }
 
-    .info-grid {
+    .quick-stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px;
-      background: rgba(5, 13, 26, 0.32);
-      padding: 16px;
+      gap: 8px 12px;
+      background: rgba(5, 13, 26, 0.34);
+      padding: 12px 14px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
-    @media (max-width: 520px) {
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .info-item span.label {
+    .stat-line span.k {
       color: var(--text-muted);
+      font-size: 0.74rem;
       display: block;
-      font-size: 0.78rem;
     }
 
-    .info-item span.val {
+    .stat-line span.v {
       color: #ffffff;
       font-weight: 600;
     }
 
-    .info-item.full {
-      grid-column: 1 / -1;
-    }
-
-    .section-block h3 {
-      font-size: 0.96rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--gold-400);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-block p {
-      font-size: 0.92rem;
+    .intro-excerpt {
+      font-size: 0.88rem;
       color: #cbd5e1;
-      margin-bottom: 8px;
       text-align: justify;
     }
 
-    .achievement-list {
+    .highlight-preview {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
+      margin-top: auto;
     }
 
-    .achievement-list li {
-      font-size: 0.9rem;
+    .highlight-preview li {
+      font-size: 0.84rem;
       color: #e2e8f0;
-      padding-left: 20px;
+      padding-left: 16px;
       position: relative;
     }
 
-    .achievement-list li::before {
+    .highlight-preview li::before {
       content: "✦";
       position: absolute;
       left: 0;
       color: var(--gold-400);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
     }
 
-    .message-box {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(100, 255, 218, 0.06));
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      padding: 16px;
-      border-radius: var(--radius-md);
-      margin-top: auto;
+    /* TIMELINE DỌC — HÀNH TRÌNH TỎA SÁNG */
+    .timeline-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(246, 211, 101, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px 38px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
     }
 
-    .message-box-title {
-      font-size: 0.8rem;
-      font-weight: 700;
+    .timeline-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+    }
+
+    .timeline-kicker {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(246, 211, 101, 0.4);
+      color: var(--gold-300);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-400);
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-400) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .timeline-range {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--cyan-400);
       margin-bottom: 6px;
     }
 
-    .message-box p {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: #ffffff;
-      font-style: italic;
+    .timeline-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
-    /* Footer */
+    .vertical-timeline {
+      position: relative;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 8px 0;
+    }
+
+    .vertical-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold-400), var(--cyan-400), var(--gold-500));
+      border-radius: 999px;
+      box-shadow: 0 0 16px rgba(246, 211, 101, 0.25);
+    }
+
+    .timeline-row {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      width: 50%;
+      padding: 0 38px 34px 0;
+    }
+
+    .timeline-row:nth-child(even) {
+      margin-left: 50%;
+      justify-content: flex-start;
+      padding: 0 0 34px 38px;
+    }
+
+    .timeline-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-node {
+      position: absolute;
+      top: 18px;
+      right: -18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy-950);
+      border: 2.5px solid var(--gold-400);
+      color: var(--gold-300);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 0 0 5px rgba(17, 34, 64, 0.85), 0 0 16px rgba(246, 211, 101, 0.35);
+    }
+
+    .timeline-row:nth-child(even) .timeline-node {
+      left: -18px;
+      right: auto;
+    }
+
+    .timeline-row.is-active .timeline-node {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      box-shadow: 0 0 0 6px rgba(100, 255, 218, 0.2), 0 0 22px rgba(246, 211, 101, 0.75);
+    }
+
+    .timeline-card {
+      width: 100%;
+      background: rgba(5, 13, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      transition: var(--transition);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(246, 211, 101, 0.48);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+    }
+
+    .timeline-row.is-active .timeline-card {
+      border-color: rgba(100, 255, 218, 0.5);
+      background: linear-gradient(145deg, rgba(29, 53, 87, 0.52), rgba(5, 13, 26, 0.78));
+    }
+
+    .timeline-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-date-chip {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(246, 211, 101, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .tl-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tl-status.done {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+
+    .tl-status.active {
+      background: rgba(74, 222, 128, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+    }
+
+    .tl-status.upcoming {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tl-status.finale {
+      background: rgba(246, 211, 101, 0.2);
+      color: var(--gold-300);
+      border: 1px solid rgba(246, 211, 101, 0.5);
+    }
+
+    .timeline-stage-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .timeline-theme {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--cyan-400);
+      margin-bottom: 10px;
+    }
+
+    .timeline-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .timeline-points li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .timeline-points li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--gold-400);
+      font-weight: 800;
+    }
+
+    @media (max-width: 820px) {
+      .vertical-timeline::before {
+        left: 18px;
+        transform: none;
+      }
+
+      .timeline-row,
+      .timeline-row:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+        padding: 0 0 26px 48px;
+      }
+
+      .timeline-row:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-node,
+      .timeline-row:nth-child(even) .timeline-node {
+        left: 0;
+        right: auto;
+      }
+    }
+
     footer {
       text-align: center;
-      margin-top: 42px;
+      margin-top: 44px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
 
-    /* Custom In-Page Modal (Xác nhận bình chọn) */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 13, 26, 0.82);
+      background: rgba(5, 13, 26, 0.84);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -604,7 +1404,7 @@
 
     .modal-overlay.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     @keyframes fadeIn {
@@ -681,7 +1481,158 @@
       transition: var(--transition);
     }
 
-    /* Toast thông báo góc màn hình */
+    .profile-modal-card {
+      background: var(--navy-800);
+      border: 1px solid rgba(246, 211, 101, 0.55);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      text-align: left;
+      position: relative;
+    }
+
+    .profile-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 20px;
+    }
+
+    .profile-modal-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-modal-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      flex-shrink: 0;
+    }
+
+    .profile-modal-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .btn-close-modal:hover {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+    }
+
+    .detail-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      background: rgba(5, 13, 26, 0.42);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 560px) {
+      .detail-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-block {
+      margin-bottom: 18px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-400);
+      margin-bottom: 8px;
+    }
+
+    .detail-block p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-list li {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold-400);
+    }
+
+    .detail-message {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(100, 255, 218, 0.07));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .detail-message-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-400);
+      margin-bottom: 6px;
+    }
+
+    .detail-message p {
+      color: #ffffff;
+      font-style: italic;
+      font-size: 0.94rem;
+    }
+
+    .profile-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .toast-container {
       position: fixed;
       bottom: 24px;
@@ -720,255 +1671,160 @@
   <div class="bg-glow glow-2"></div>
 
   <div class="container">
-    <header>
-      <div class="school-badge">Trường THPT Chuyên Phan Chu Trinh</div>
-      <h1>CỔNG BÌNH CHỌN NÉT ĐẸP HỌC ĐƯỜNG 2026</h1>
-      <p class="subtitle">
-        Bình chọn trực tuyến cho gương mặt đại diện tỏa sáng nhất về trí tuệ, tài năng và bản lĩnh học sinh Chuyên Phan Chu Trinh. Dữ liệu được cập nhật trực tiếp theo thời gian thực.
-      </p>
-      <div class="sync-bar">
-        <span class="live-indicator">
-          <span class="pulse-dot"></span>
-          <span id="syncStatusText">Đang đồng bộ trực tuyến...</span>
-        </span>
-        <span style="color: var(--text-muted);" id="lastUpdatedText">Cập nhật: --:--:--</span>
-        <button class="btn-refresh" onclick="fetchVotes(true)">↻ Làm mới</button>
+    <!-- BANNER CUỘC THI & ĐỒNG HỒ ĐẾM NGƯỢC -->
+    <header class="hero-banner" id="heroBanner">
+      <div class="hero-bg-layer" id="heroBgLayer"></div>
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="logos-group">
+            <div class="logo-chip">
+              <div class="logo-frame">
+                <img id="schoolLogoImg" alt="Logo Trường THPT Chuyên Phan Chu Trinh" src="" />
+              </div>
+              <span class="logo-label">THPT Chuyên Phan Chu Trinh</span>
+            </div>
+
+            <div class="logo-chip">
+              <div class="logo-frame">
+                <img id="contestLogoImg" alt="Logo Nét Đẹp Học Đường 2026" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23112240'/%3E%3Cpolygon points='40,14 47,31 65,33 51,45 55,63 40,54 25,63 29,45 15,33 33,31' fill='%23f6d365'/%3E%3C/svg%3E" />
+              </div>
+              <span class="logo-label">NĐHĐ 2026</span>
+            </div>
+          </div>
+
+          <div class="voting-window-pill" id="votingPeriodBadge">
+            <span>🗓️ Bình chọn:</span>
+            <span class="window-accent">04/12 – 10/12/2026</span>
+          </div>
+        </div>
+
+        <div class="hero-main-grid">
+          <div>
+            <div class="contest-title-wrap">
+              <div class="contest-kicker">✦ Hành Trình Tỏa Sáng • 17/11 – 15/12/2026 ✦</div>
+              <h1 class="contest-title">NÉT ĐẸP HỌC ĐƯỜNG 2026</h1>
+              <div class="title-underline"></div>
+            </div>
+            <p class="slogan" id="contestSlogan">
+              “Tỏa sáng trí tuệ — Bản lĩnh vươn xa — Lan tỏa dấu ấn thanh xuân Chuyên Phan Chu Trinh.”
+            </p>
+            <div class="hero-actions">
+              <a href="#candidatesToolbar" class="btn-explore">
+                ★ 19 Thí sinh dự thi
+              </a>
+              <a href="#timelineSection" class="btn-secondary-nav">
+                🗓️ Xem Timeline
+              </a>
+            </div>
+          </div>
+
+          <div class="countdown-box" aria-live="polite">
+            <div class="countdown-header">
+              <span>⏳ Đếm ngược kết thúc hành trình</span>
+              <span class="countdown-status-badge" id="countdownStatusBadge">Đang mở</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="time-unit-card">
+                <span class="time-val" id="cdDays">00</span>
+                <span class="time-lbl">Ngày</span>
+              </div>
+              <div class="time-unit-card">
+                <span class="time-val" id="cdHours">00</span>
+                <span class="time-lbl">Giờ</span>
+              </div>
+              <div class="time-unit-card">
+                <span class="time-val" id="cdMinutes">00</span>
+                <span class="time-lbl">Phút</span>
+              </div>
+              <div class="time-unit-card">
+                <span class="time-val" id="cdSeconds">00</span>
+                <span class="time-lbl">Giây</span>
+              </div>
+            </div>
+            <div class="countdown-deadline-note">
+              <span>Chung kết: <strong>15/12/2026</strong> • Chốt sổ: <strong>23:59</strong></span>
+              <span>Múi giờ: <strong>GMT+7</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer-bar">
+          <span class="live-indicator">
+            <span class="pulse-dot"></span>
+            <span id="syncStatusText">Đang đồng bộ trực tuyến...</span>
+          </span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="color: var(--text-muted);" id="lastUpdatedText">Cập nhật gần nhất: --:--:--</span>
+            <button class="btn-refresh" onclick="fetchVotes(true)">↻ Làm mới</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- Thanh tổng hợp tỷ lệ bình chọn -->
-    <section class="scoreboard">
+    <!-- BẢNG XẾP HẠNG TRỰC TIẾP -->
+    <section class="scoreboard" id="scoreboardSection">
       <div class="scoreboard-header">
-        <div class="scoreboard-title">📊 TƯƠNG QUAN BÌNH CHỌN TRỰC TUYẾN</div>
-        <div class="total-votes-badge">Tổng cộng: <span id="totalVotesCount">0</span> lượt bình chọn</div>
+        <div class="scoreboard-title">🏆 BẢNG XẾP HẠNG &amp; TỶ LỆ BÌNH CHỌN TRỰC TIẾP</div>
+        <div class="scoreboard-meta">
+          <span class="last-sync-chip" id="scoreboardUpdatedText">Cập nhật gần nhất: --:--:--</span>
+          <div class="total-votes-badge">
+            Tổng phiếu toàn cuộc thi: <span id="totalVotesCount">0</span>
+          </div>
+        </div>
       </div>
-      <div class="progress-labels">
-        <span style="color: #f9a8d4;">Lê Hoàng Yến Nhi (<span id="barPctFemale">50%</span>)</span>
-        <span style="color: #93c5fd;">(<span id="barPctMale">50%</span>) Phạm Minh Khôi</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-female" id="barFemale" style="width: 50%;"></div>
-        <div class="progress-male" id="barMale" style="width: 50%;"></div>
-      </div>
+
+      <div class="top3-grid" id="top3Grid"></div>
+
+      <div class="chart-section-title">Biểu đồ tỷ lệ bình chọn toàn bộ 19 thí sinh</div>
+      <div class="chart-bars-list" id="chartBarsList"></div>
     </section>
 
-    <!-- Danh sách thí sinh -->
-    <main class="candidates-grid">
-      <!-- THÍ SINH 01: LÊ HOÀNG YẾN NHI -->
-      <article class="candidate-card" id="card-PCT026003">
-        <div class="card-banner female">
-          <div class="avatar-wrapper">
-            <div class="avatar-inner">
-              <!-- Nếu có ảnh thí sinh, thay thẻ span bên dưới bằng: <img src="link-anh-yen-nhi.jpg" alt="Lê Hoàng Yến Nhi"> -->
-              <span>YN</span>
-            </div>
-            <span class="sbd-pill">PCT026003</span>
-          </div>
-          <div class="candidate-header-info">
-            <span class="gender-tag female">Thí sinh nữ • 01</span>
-            <h2 class="candidate-name">LÊ HOÀNG YẾN NHI</h2>
-            <div class="candidate-class">Lớp 11 chuyên Anh</div>
-            <div class="quick-metrics">
-              <span>🎂 12/06/2009</span>
-              <span>•</span>
-              <span>📏 1m66 · 49kg</span>
-            </div>
-          </div>
-        </div>
+    <!-- DANH SÁCH 19 THÍ SINH -->
+    <div class="section-heading-bar">
+      <div>
+        <h2>Danh Sách 19 Thí Sinh Dự Thi</h2>
+        <p>Gồm 4 thí sinh ban đầu và 15 hồ sơ bổ sung — chọn lọc theo giới tính hoặc tìm theo tên, SBD, lớp</p>
+      </div>
+      <a href="#timelineSection" class="btn-secondary-nav">🗓️ Lộ trình 6 giai đoạn</a>
+    </div>
 
-        <div class="vote-box">
-          <div class="vote-counter-group">
-            <span class="vote-number" id="votes-PCT026003">0</span>
-            <span class="vote-unit">phiếu</span>
-            <span class="vote-percent" id="pct-PCT026003">0%</span>
-          </div>
-          <button class="btn-vote" id="btn-PCT026003" onclick="openConfirmModal('PCT026003', 'Lê Hoàng Yến Nhi')">
-            ★ Bình chọn ngay
-          </button>
-        </div>
+    <div class="filter-toolbar" id="candidatesToolbar">
+      <div class="filter-pills">
+        <button class="filter-btn active" data-filter="all" onclick="setGenderFilter('all', this)">Tất cả (19)</button>
+        <button class="filter-btn" data-filter="female" onclick="setGenderFilter('female', this)">Nữ (10)</button>
+        <button class="filter-btn" data-filter="male" onclick="setGenderFilter('male', this)">Nam (9)</button>
+      </div>
+      <input
+        type="text"
+        class="search-input"
+        id="candidateSearchInput"
+        placeholder="Tìm tên, SBD (PCT026003...), lớp..."
+        oninput="handleSearchChange(this.value)"
+      />
+    </div>
 
-        <div class="card-body">
-          <div class="motto-banner">
-            “Be your own kind of beautiful.”
-          </div>
+    <main class="candidates-grid" id="candidatesSection"></main>
 
-          <div class="info-grid">
-            <div class="info-item">
-              <span class="label">Họ và tên</span>
-              <span class="val">Lê Hoàng Yến Nhi</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Số báo danh</span>
-              <span class="val">PCT026003</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Đơn vị lớp</span>
-              <span class="val">11 chuyên Anh</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Quê quán</span>
-              <span class="val">Đà Nẵng</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Ngày sinh</span>
-              <span class="val">12/06/2009</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Chiều cao / Cân nặng</span>
-              <span class="val">166 cm / 49 kg</span>
-            </div>
-            <div class="info-item full">
-              <span class="label">Tài năng</span>
-              <span class="val">Piano, thuyết trình tiếng Anh</span>
-            </div>
-            <div class="info-item full">
-              <span class="label">Sở thích</span>
-              <span class="val">Đọc tiểu thuyết, khám phá văn hóa, du lịch và nhiếp ảnh.</span>
-            </div>
-          </div>
+    <!-- TIMELINE DỌC — HÀNH TRÌNH TỎA SÁNG -->
+    <section class="timeline-section" id="timelineSection">
+      <div class="timeline-header">
+        <span class="timeline-kicker">Lộ Trình Sự Kiện • 6 Giai Đoạn</span>
+        <h2 class="timeline-title">HÀNH TRÌNH TỎA SÁNG</h2>
+        <div class="timeline-range">17/11/2026 – 15/12/2026 • Nét Đẹp Học Đường 2026</div>
+        <p class="timeline-sub">
+          Theo dõi các chặng phát động, ra mắt thí sinh, thể hiện tài năng – bản lĩnh, bình chọn trực tuyến, chuẩn bị và Đêm chung kết.
+        </p>
+      </div>
 
-          <div class="section-block">
-            <h3>Giới thiệu bản thân</h3>
-            <p>Xin chào mọi người! Mình là Yến Nhi, hiện đang là học sinh lớp 11 chuyên Anh của Trường THPT Chuyên Phan Chu Trinh.</p>
-            <p>Mình là một cô gái yêu thích sự sáng tạo, luôn tò mò trước những điều mới mẻ và đặc biệt có niềm đam mê với ngoại ngữ. Đối với mình, tiếng Anh không chỉ là một môn học mà còn là chiếc cầu nối giúp mình khám phá những nền văn hóa khác nhau và mở rộng thế giới quan.</p>
-            <p>Bên cạnh việc học tập, mình dành nhiều thời gian cho âm nhạc, đặc biệt là piano. Mình cũng yêu thích các hoạt động ngoại khóa, những chương trình giao lưu và các dự án cộng đồng dành cho học sinh.</p>
-          </div>
-
-          <div class="section-block">
-            <h3>Thành tích nổi bật</h3>
-            <ul class="achievement-list">
-              <li>Học sinh Giỏi năm học 2024–2025.</li>
-              <li>Giải Nhì cuộc thi Hùng biện tiếng Anh cấp trường năm 2025.</li>
-              <li>IELTS 7.5.</li>
-              <li>Thành viên Câu lạc bộ Tiếng Anh.</li>
-              <li>Đại diện lớp tham gia chương trình giao lưu văn hóa học sinh năm 2025.</li>
-            </ul>
-          </div>
-
-          <div class="section-block">
-            <h3>Quan điểm về nét đẹp học đường</h3>
-            <p>Với mình, nét đẹp học đường là sự kết hợp hài hòa giữa tri thức, ngoại hình và tâm hồn. Một người con gái có thể không cần trở nên hoàn hảo trong mắt tất cả mọi người, nhưng nhất định phải biết trân trọng giá trị của bản thân, có chính kiến và luôn nỗ lực phát triển mỗi ngày.</p>
-          </div>
-
-          <div class="message-box">
-            <div class="message-box-title">Thông điệp dự thi</div>
-            <p>“Đừng chỉ cố gắng trở thành một phiên bản đẹp hơn trong mắt người khác, hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- THÍ SINH 02: PHẠM MINH KHÔI -->
-      <article class="candidate-card" id="card-PCT026004">
-        <div class="card-banner male">
-          <div class="avatar-wrapper">
-            <div class="avatar-inner">
-              <!-- Nếu có ảnh thí sinh, thay thẻ span bên dưới bằng: <img src="link-anh-minh-khoi.jpg" alt="Phạm Minh Khôi"> -->
-              <span>MK</span>
-            </div>
-            <span class="sbd-pill">PCT026004</span>
-          </div>
-          <div class="candidate-header-info">
-            <span class="gender-tag male">Thí sinh nam • 02</span>
-            <h2 class="candidate-name">PHẠM MINH KHÔI</h2>
-            <div class="candidate-class">Lớp 12 chuyên Toán</div>
-            <div class="quick-metrics">
-              <span>🎂 08/11/2008</span>
-              <span>•</span>
-              <span>📏 1m79 · 67kg</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="vote-box">
-          <div class="vote-counter-group">
-            <span class="vote-number" id="votes-PCT026004">0</span>
-            <span class="vote-unit">phiếu</span>
-            <span class="vote-percent" id="pct-PCT026004">0%</span>
-          </div>
-          <button class="btn-vote" id="btn-PCT026004" onclick="openConfirmModal('PCT026004', 'Phạm Minh Khôi')">
-            ★ Bình chọn ngay
-          </button>
-        </div>
-
-        <div class="card-body">
-          <div class="motto-banner">
-            “Dream big, work hard, stay humble.”
-          </div>
-
-          <div class="info-grid">
-            <div class="info-item">
-              <span class="label">Họ và tên</span>
-              <span class="val">Phạm Minh Khôi</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Số báo danh</span>
-              <span class="val">PCT026004</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Đơn vị lớp</span>
-              <span class="val">12 chuyên Toán</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Quê quán</span>
-              <span class="val">Đà Nẵng</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Ngày sinh</span>
-              <span class="val">08/11/2008</span>
-            </div>
-            <div class="info-item">
-              <span class="label">Chiều cao / Cân nặng</span>
-              <span class="val">179 cm / 67 kg</span>
-            </div>
-            <div class="info-item full">
-              <span class="label">Tài năng</span>
-              <span class="val">Guitar, bóng rổ, tư duy logic.</span>
-            </div>
-            <div class="info-item full">
-              <span class="label">Sở thích</span>
-              <span class="val">Đọc sách khoa học, chơi thể thao, lập trình và âm nhạc.</span>
-            </div>
-          </div>
-
-          <div class="section-block">
-            <h3>Giới thiệu bản thân</h3>
-            <p>Chào mọi người, mình là Minh Khôi, học sinh lớp 12 chuyên Toán, Trường THPT Chuyên Phan Chu Trinh.</p>
-            <p>Mình là người khá cởi mở, thích khám phá và luôn đặt ra những mục tiêu mới cho bản thân. Là một học sinh chuyên Toán, mình yêu thích tư duy logic, những bài toán thử thách và cảm giác chinh phục được một vấn đề tưởng chừng khó khăn.</p>
-            <p>Ngoài học tập, mình đặc biệt yêu thích bóng rổ và guitar. Nếu bóng rổ giúp mình rèn luyện tinh thần đồng đội, sự kiên trì thì âm nhạc lại là cách để mình cân bằng cảm xúc sau những giờ học căng thẳng.</p>
-            <p>Mình tham gia cuộc thi Nét Đẹp Học Đường 2026 với mong muốn bước ra khỏi vùng an toàn, thử sức ở một lĩnh vực mới và lưu giữ những kỷ niệm đáng nhớ trong quãng đời học sinh.</p>
-          </div>
-
-          <div class="section-block">
-            <h3>Thành tích nổi bật</h3>
-            <ul class="achievement-list">
-              <li>Học sinh Giỏi năm học 2024–2025.</li>
-              <li>Giải Ba học sinh giỏi Toán cấp thành phố năm 2025.</li>
-              <li>Giải Nhì cuộc thi Olympic Toán cấp trường.</li>
-              <li>Thành viên Câu lạc bộ Bóng rổ.</li>
-              <li>Tham gia Ban Tổ chức chương trình văn nghệ chào mừng ngày Nhà giáo Việt Nam 20/11.</li>
-            </ul>
-          </div>
-
-          <div class="section-block">
-            <h3>Quan điểm về nét đẹp học đường</h3>
-            <p>Mình tin rằng vẻ đẹp của một nam sinh không chỉ được thể hiện qua phong thái bên ngoài mà còn nằm ở trí tuệ, bản lĩnh và cách sống có trách nhiệm.</p>
-            <p>Đối với mình, một người trẻ đáng ngưỡng mộ là người vừa có mục tiêu để theo đuổi, vừa có sự khiêm tốn để học hỏi và đủ chân thành để lan tỏa những điều tốt đẹp đến cộng đồng.</p>
-          </div>
-
-          <div class="message-box">
-            <div class="message-box-title">Thông điệp dự thi</div>
-            <p>“Tuổi trẻ không phải là khoảng thời gian để chờ đợi sự hoàn hảo, mà là hành trình dám thử thách, dám thể hiện và không ngừng trưởng thành.”</p>
-          </div>
-        </div>
-      </article>
-    </main>
+      <div class="vertical-timeline" id="verticalTimelineList"></div>
+    </section>
 
     <footer>
       <p>© 2026 Cổng Bình Chọn Trực Tuyến — Cuộc thi Nét Đẹp Học Đường • Trường THPT Chuyên Phan Chu Trinh</p>
     </footer>
   </div>
 
-  <!-- Custom HTML Modal xác nhận bình chọn -->
+  <!-- Modal xác nhận bình chọn -->
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-card">
       <div class="modal-icon">★</div>
@@ -983,28 +1839,1018 @@
     </div>
   </div>
 
+  <!-- Modal xem hồ sơ chi tiết -->
+  <div class="modal-overlay" id="profileModal" onclick="handleProfileBackdropClick(event)">
+    <div class="profile-modal-card" id="profileModalContent"></div>
+  </div>
+
   <!-- Toast thông báo -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
-    // =========================================================================
-    // ĐƯỜNG DẪN WEB APP CỦA GOOGLE APPS SCRIPT:
-    // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEfG5XFT4cZKm1Opp9VMNqlQx2hFqs0i5mLkfsuoRAMSOWhFKPZ7CgPEDx0jccJnwOLg/exec";
-
-    // Cấu hình giới hạn bình chọn trên mỗi thiết bị:
-    // false = 1 thiết bị bình chọn nhiều lần không giới hạn
     const LIMIT_ONE_VOTE_PER_CANDIDATE = false;
 
-    let currentVotes = {
-      PCT026003: 0,
-      PCT026004: 0
+    const VOTING_DEADLINE_ISO = "2026-12-15T23:59:59+07:00";
+    const VOTING_PERIOD_TEXT = "04/12 – 10/12/2026 (Chung kết 15/12)";
+
+    const TIMELINE_STAGES = [
+      {
+        step: "01",
+        dateRange: "17/11 – 21/11/2026",
+        startDate: "2026-11-17T00:00:00+07:00",
+        endDate: "2026-11-21T23:59:59+07:00",
+        title: "Khởi động – Phát động cuộc thi",
+        theme: "Chủ đề: Khởi đầu một hành trình thanh xuân",
+        isFinale: false,
+        highlights: [
+          "17/11: Chính thức phát động, công bố thể lệ và kế hoạch.",
+          "18/11 – 19/11: Tiếp nhận đăng ký, hình ảnh và hồ sơ thí sinh.",
+          "20/11 – 21/11: Tổng hợp danh sách và chuẩn bị truyền thông."
+        ]
+      },
+      {
+        step: "02",
+        dateRange: "22/11 – 27/11/2026",
+        startDate: "2026-11-22T00:00:00+07:00",
+        endDate: "2026-11-27T23:59:59+07:00",
+        title: "Bắt đầu cuộc thi – Ra mắt thí sinh",
+        theme: "Chủ đề: Mỗi gương mặt – Một màu sắc riêng",
+        isFinale: false,
+        highlights: [
+          "22/11: Ra mắt danh sách thí sinh chính thức & số báo danh.",
+          "23/11 – 25/11: Giới thiệu chân dung, lớp, sở trường và thành tích.",
+          "26/11 – 27/11: Lan tỏa câu chuyện và tương tác cộng đồng."
+        ]
+      },
+      {
+        step: "03",
+        dateRange: "28/11 – 03/12/2026",
+        startDate: "2026-11-28T00:00:00+07:00",
+        endDate: "2026-12-03T23:59:59+07:00",
+        title: "Thể hiện bản thân – Tài năng và bản lĩnh",
+        theme: "Chủ đề: Không chỉ có vẻ đẹp, mà còn có tài năng và cá tính",
+        isFinale: false,
+        highlights: [
+          "28/11 – 29/11: Tỏa sáng tài năng nghệ thuật, thể thao, ngoại ngữ, công nghệ...",
+          "30/11 – 01/12: Bản lĩnh học đường, chia sẻ quan điểm và giao tiếp.",
+          "02/12 – 03/12: Tổng hợp dấu ấn và hoàn thiện tư liệu."
+        ]
+      },
+      {
+        step: "04",
+        dateRange: "04/12 – 10/12/2026",
+        startDate: "2026-12-04T00:00:00+07:00",
+        endDate: "2026-12-10T23:59:59+07:00",
+        title: "Bình chọn trực tuyến – Lan tỏa yêu thương",
+        theme: "Chủ đề: Mỗi lượt bình chọn là một lời động viên",
+        isFinale: false,
+        highlights: [
+          "04/12: Chính thức mở cổng bình chọn và công bố thể lệ.",
+          "05/12 – 08/12: Bình chọn, theo dõi bảng xếp hạng & chia sẻ mã QR.",
+          "09/12 – 10/12: Đóng cổng, kiểm tra phiếu hợp lệ & chốt kết quả."
+        ]
+      },
+      {
+        step: "05",
+        dateRange: "11/12 – 14/12/2026",
+        startDate: "2026-12-11T00:00:00+07:00",
+        endDate: "2026-12-14T23:59:59+07:00",
+        title: "Công bố kết quả – Chuẩn bị chung kết",
+        theme: "Chủ đề: Sẵn sàng cho khoảnh khắc đáng nhớ",
+        isFinale: false,
+        highlights: [
+          "11/12: Công bố kết quả bình chọn đã xác minh.",
+          "12/12 – 13/12: Hoàn thiện kịch bản, tiết mục, giao lưu và giải thưởng.",
+          "14/12: Tổng duyệt chương trình, sân khấu và hậu cần."
+        ]
+      },
+      {
+        step: "06",
+        dateRange: "15/12/2026",
+        startDate: "2026-12-15T00:00:00+07:00",
+        endDate: "2026-12-15T23:59:59+07:00",
+        title: "Đêm chung kết – Khoảnh khắc tỏa sáng",
+        theme: "Chủ đề: Vẻ đẹp của tuổi trẻ – Dấu ấn của thanh xuân",
+        isFinale: true,
+        highlights: [
+          "Khai mạc & ra mắt thí sinh chung kết.",
+          "Trình diễn, thể hiện tài năng và giao lưu ứng xử.",
+          "Vinh danh, trao giải và chụp ảnh lưu niệm bế mạc."
+        ]
+      }
+    ];
+
+    function getStageStatus(stage, nowMs) {
+      const startMs = new Date(stage.startDate).getTime();
+      const endMs = new Date(stage.endDate).getTime();
+
+      if (nowMs >= startMs && nowMs <= endMs) {
+        return {
+          code: "active",
+          label: stage.isFinale ? "Đêm chung kết" : "Đang diễn ra",
+          isCurrent: true
+        };
+      }
+      if (nowMs > endMs) {
+        return {
+          code: "done",
+          label: "Đã qua",
+          isCurrent: false
+        };
+      }
+      return {
+        code: stage.isFinale ? "finale" : "upcoming",
+        label: stage.isFinale ? "Sự kiện chính" : "Sắp diễn ra",
+        isCurrent: false
+      };
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("verticalTimelineList");
+      if (!container) return;
+      const nowMs = Date.now();
+
+      container.innerHTML = TIMELINE_STAGES.map(stage => {
+        const st = getStageStatus(stage, nowMs);
+        const pointsHtml = stage.highlights.map(pt => `<li>${pt}</li>`).join("");
+
+        return `
+          <div class="timeline-row ${st.isCurrent ? "is-active" : ""}">
+            <div class="timeline-node">${stage.step}</div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-date-chip">${stage.dateRange}</span>
+                <span class="tl-status ${st.code}">${st.label}</span>
+              </div>
+              <h3 class="timeline-stage-title">${stage.title}</h3>
+              <div class="timeline-theme">${stage.theme}</div>
+              <ul class="timeline-points">${pointsHtml}</ul>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const SCHOOL_LOGO_DATA_URL = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+      <rect width="240" height="240" rx="120" fill="#09244c"/>
+      <g fill="#ffffff">
+        <path d="M96 58 L103 38 L120 49 L137 38 L144 58 Z"/>
+        <rect x="96" y="61" width="48" height="5" rx="2.5"/>
+        <path d="M94 72 H146 V126 C146 142 132 152 120 158 C108 152 94 142 94 126 Z"/>
+        <path d="M90 152 C70 138 66 106 82 78 C79 90 83 100 88 106 C84 95 86 85 90 79 C88 92 92 103 96 110 C91 124 93 138 102 148 Z"/>
+        <path d="M150 152 C170 138 174 106 158 78 C161 90 157 100 152 106 C156 95 154 85 150 79 C152 92 148 103 144 110 C149 124 147 138 138 148 Z"/>
+        <path d="M104 152 Q120 162 136 152" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g fill="#09244c">
+        <polygon points="120,79 140,86 120,93 100,86"/>
+        <path d="M108 90 V97 C108 101 132 101 132 97 V90" fill="none" stroke="#09244c" stroke-width="2.5"/>
+        <line x1="138" y1="87" x2="138" y2="101" stroke="#09244c" stroke-width="2"/>
+        <path d="M120 107 C113 104 104 105 99 108 V136 C105 133 114 133 120 137 C126 133 135 133 141 136 V108 C136 105 127 104 120 107 Z"/>
+        <line x1="120" y1="107" x2="120" y2="137" stroke="#ffffff" stroke-width="1.8"/>
+      </g>
+      <text x="120" y="182" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.4">THPT CHUYÊN</text>
+      <text x="120" y="198" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.6">PHAN CHU TRINH</text>
+    </svg>`);
+
+    function createPortraitDataUrl(initials, accentHex, bgHex) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'>
+        <defs>
+          <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%25' stop-color='${bgHex}'/>
+            <stop offset='100%25' stop-color='%23050d1a'/>
+          </linearGradient>
+        </defs>
+        <rect width='400' height='400' fill='url(%23bg)'/>
+        <circle cx='200' cy='150' r='62' fill='${accentHex}' fill-opacity='0.28' stroke='${accentHex}' stroke-width='3.5'/>
+        <path d='M86 346 C90 264, 140 228, 200 228 C260 228, 310 264, 314 346' fill='${accentHex}' fill-opacity='0.24' stroke='${accentHex}' stroke-width='3.5'/>
+        <text x='200' y='162' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='46' font-weight='800'>${initials}</text>
+      </svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+
+    const MEDIA_CONFIG = {
+      schoolLogoUrl: SCHOOL_LOGO_DATA_URL,
+      contestLogoUrl: "",
+      bannerBgUrl: "",
+      avatars: {
+        PCT026003: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+        PCT026004: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+        PCT026005: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+        PCT026006: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+      }
     };
 
+    // 4 thí sinh ban đầu (PCT026003 - PCT026006) + 15 hồ sơ thí sinh bổ sung (PCT026001, PCT026002, PCT026007 - PCT026019)
+    const CANDIDATES = [
+      // --- 4 THÍ SINH BAN ĐẦU ---
+      {
+        sbd: "PCT026003",
+        orderLabel: "Thí sinh nữ • 01",
+        gender: "female",
+        fullName: "Lê Hoàng Yến Nhi",
+        displayName: "LÊ HOÀNG YẾN NHI",
+        className: "Lớp 11 chuyên Anh",
+        hometown: "Đà Nẵng",
+        birthDate: "12/06/2009",
+        metrics: "166 cm / 49 kg",
+        featuredTalents: ["Piano", "Thuyết trình tiếng Anh", "IELTS 7.5"],
+        talentsFull: "Piano, thuyết trình tiếng Anh",
+        hobbies: "Đọc tiểu thuyết, khám phá văn hóa, du lịch và nhiếp ảnh.",
+        motto: "“Be your own kind of beautiful.”",
+        avatarFallback: createPortraitDataUrl("YN", "#f472b6", "#2b1636"),
+        intro: [
+          "Xin chào mọi người! Mình là Yến Nhi, hiện đang là học sinh lớp 11 chuyên Anh của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là một cô gái yêu thích sự sáng tạo, luôn tò mò trước những điều mới mẻ và đặc biệt có niềm đam mê với ngoại ngữ. Đối với mình, tiếng Anh không chỉ là một môn học mà còn là chiếc cầu nối giúp mình khám phá những nền văn hóa khác nhau và mở rộng thế giới quan.",
+          "Bên cạnh việc học tập, mình dành nhiều thời gian cho âm nhạc, đặc biệt là piano. Mình cũng yêu thích các hoạt động ngoại khóa, những chương trình giao lưu và các dự án cộng đồng dành cho học sinh."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Hùng biện tiếng Anh cấp trường năm 2025.",
+          "IELTS 7.5.",
+          "Thành viên Câu lạc bộ Tiếng Anh.",
+          "Đại diện lớp tham gia chương trình giao lưu văn hóa học sinh năm 2025."
+        ],
+        perspective: [
+          "Với mình, nét đẹp học đường là sự kết hợp hài hòa giữa tri thức, ngoại hình và tâm hồn. Một người con gái có thể không cần trở nên hoàn hảo trong mắt tất cả mọi người, nhưng nhất định phải biết trân trọng giá trị của bản thân, có chính kiến và luôn nỗ lực phát triển mỗi ngày."
+        ],
+        message: "“Đừng chỉ cố gắng trở thành một phiên bản đẹp hơn trong mắt người khác, hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”"
+      },
+      {
+        sbd: "PCT026004",
+        orderLabel: "Thí sinh nam • 02",
+        gender: "male",
+        fullName: "Phạm Minh Khôi",
+        displayName: "PHẠM MINH KHÔI",
+        className: "Lớp 12 chuyên Toán",
+        hometown: "Đà Nẵng",
+        birthDate: "08/11/2008",
+        metrics: "179 cm / 67 kg",
+        featuredTalents: ["Guitar", "Bóng rổ", "Tư duy logic"],
+        talentsFull: "Guitar, bóng rổ, tư duy logic.",
+        hobbies: "Đọc sách khoa học, chơi thể thao, lập trình và âm nhạc.",
+        motto: "“Dream big, work hard, stay humble.”",
+        avatarFallback: createPortraitDataUrl("MK", "#60a5fa", "#14294a"),
+        intro: [
+          "Chào mọi người, mình là Minh Khôi, học sinh lớp 12 chuyên Toán, Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là người khá cởi mở, thích khám phá và luôn đặt ra những mục tiêu mới cho bản thân. Là một học sinh chuyên Toán, mình yêu thích tư duy logic, những bài toán thử thách và cảm giác chinh phục được một vấn đề tưởng chừng khó khăn.",
+          "Ngoài học tập, mình đặc biệt yêu thích bóng rổ và guitar. Nếu bóng rổ giúp mình rèn luyện tinh thần đồng đội, sự kiên trì thì âm nhạc lại là cách để mình cân bằng cảm xúc sau những giờ học căng thẳng.",
+          "Mình tham gia cuộc thi Nét Đẹp Học Đường 2026 với mong muốn bước ra khỏi vùng an toàn, thử sức ở một lĩnh vực mới và lưu giữ những kỷ niệm đáng nhớ trong quãng đời học sinh."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba học sinh giỏi Toán cấp thành phố năm 2025.",
+          "Giải Nhì cuộc thi Olympic Toán cấp trường.",
+          "Thành viên Câu lạc bộ Bóng rổ.",
+          "Tham gia Ban Tổ chức chương trình văn nghệ chào mừng ngày Nhà giáo Việt Nam 20/11."
+        ],
+        perspective: [
+          "Mình tin rằng vẻ đẹp của một nam sinh không chỉ được thể hiện qua phong thái bên ngoài mà còn nằm ở trí tuệ, bản lĩnh và cách sống có trách nhiệm.",
+          "Đối với mình, một người trẻ đáng ngưỡng mộ là người vừa có mục tiêu để theo đuổi, vừa có sự khiêm tốn để học hỏi và đủ chân thành để lan tỏa những điều tốt đẹp đến cộng đồng."
+        ],
+        message: "“Tuổi trẻ không phải là khoảng thời gian để chờ đợi sự hoàn hảo, mà là hành trình dám thử thách, dám thể hiện và không ngừng trưởng thành.”"
+      },
+      {
+        sbd: "PCT026005",
+        orderLabel: "Thí sinh nữ • 03",
+        gender: "female",
+        fullName: "Vũ Ngọc Hà My",
+        displayName: "VŨ NGỌC HÀ MY",
+        className: "Lớp 11 chuyên Văn",
+        hometown: "Quảng Nam",
+        birthDate: "21/03/2009",
+        metrics: "164 cm / 48 kg",
+        featuredTalents: ["Thanh nhạc", "Viết văn", "Dẫn chương trình"],
+        talentsFull: "Thanh nhạc, viết văn, dẫn chương trình",
+        hobbies: "Đọc sách, ca hát, viết nhật ký và tham gia hoạt động cộng đồng.",
+        motto: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”",
+        avatarFallback: createPortraitDataUrl("HM", "#c084fc", "#28173d"),
+        intro: [
+          "Xin chào mọi người! Mình là Hà My, hiện đang là học sinh lớp 11 chuyên Văn của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là một người yêu thích ngôn ngữ, nghệ thuật và những câu chuyện truyền cảm hứng. Với mình, mỗi trang sách đều mở ra một thế giới mới, giúp mình hiểu hơn về cuộc sống và học cách nhìn nhận mọi thứ bằng sự đồng cảm.",
+          "Ngoài học tập, mình có niềm đam mê với ca hát và các hoạt động văn nghệ. Mình luôn mong muốn được thử sức ở những lĩnh vực mới, gặp gỡ những người bạn thú vị và đóng góp một phần nhỏ bé vào các hoạt động của trường."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Viết văn cấp trường năm 2025.",
+          "Giải Nhì Kỳ môn Ngữ văn thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
+          "Giải Ba cuộc thi Tiếng hát học đường.",
+          "Thành viên Câu lạc bộ Văn học và Nghệ thuật.",
+          "Tích cực tham gia các chương trình thiện nguyện của trường."
+        ],
+        perspective: [
+          "Với mình, nét đẹp học đường không chỉ nằm ở vẻ ngoài mà còn được thể hiện qua cách chúng ta đối xử với mọi người, sự tử tế trong từng hành động và tinh thần cầu tiến trong học tập.",
+          "Một nữ sinh đẹp là người biết yêu thương, tự tin thể hiện cá tính và luôn sẵn sàng lan tỏa những giá trị tích cực đến mọi người xung quanh."
+        ],
+        message: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”"
+      },
+      {
+        sbd: "PCT026006",
+        orderLabel: "Thí sinh nam • 04",
+        gender: "male",
+        fullName: "Nguyễn Đức Anh",
+        displayName: "NGUYỄN ĐỨC ANH",
+        className: "Lớp 12 chuyên Tin",
+        hometown: "Đà Nẵng",
+        birthDate: "15/09/2008",
+        metrics: "177 cm / 65 kg",
+        featuredTalents: ["Lập trình", "Nhiếp ảnh", "Chơi guitar"],
+        talentsFull: "Lập trình, nhiếp ảnh, chơi guitar",
+        hobbies: "Công nghệ, thể thao, âm nhạc và khám phá những điều mới.",
+        motto: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”",
+        avatarFallback: createPortraitDataUrl("ĐA", "#34d399", "#103238"),
+        intro: [
+          "Xin chào mọi người! Mình là Đức Anh, hiện đang là học sinh lớp 12 chuyên Tin của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là người yêu thích công nghệ và luôn tò mò về cách mọi thứ vận hành. Đối với mình, lập trình không chỉ là việc tạo ra những dòng mã mà còn là hành trình biến những ý tưởng sáng tạo thành sản phẩm có ích cho mọi người.",
+          "Bên cạnh niềm đam mê công nghệ, mình còn yêu thích nhiếp ảnh và âm nhạc. Mình tin rằng mỗi khoảnh khắc trong cuộc sống đều có một vẻ đẹp riêng và việc ghi lại những khoảnh khắc ấy giúp chúng ta lưu giữ những kỷ niệm đáng quý.",
+          "Đến với cuộc thi Nét Đẹp Học Đường 2026, mình mong muốn được thử thách bản thân, giao lưu với những người bạn mới và thể hiện một hình ảnh nam sinh năng động, tự tin, có trách nhiệm."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Tin học trẻ cấp trường năm 2025.",
+          "Giải Ba cuộc thi Sáng tạo khoa học kỹ thuật cấp trường.",
+          "Giải Nhì Kỳ môn Tin học thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
+          "Thành viên Câu lạc bộ Tin học.",
+          "Tham gia hỗ trợ kỹ thuật cho các chương trình ngoại khóa của trường."
+        ],
+        perspective: [
+          "Mình nghĩ rằng nét đẹp học đường là sự kết hợp giữa tri thức, sự tự tin và lòng trách nhiệm. Một người học sinh không chỉ cần nỗ lực để đạt được thành tích tốt mà còn cần biết sẻ chia, hợp tác và giúp đỡ những người xung quanh.",
+          "Đối với mình, bản lĩnh không phải là luôn đứng ở vị trí dẫn đầu, mà là biết đứng dậy sau mỗi lần thất bại và không ngừng hoàn thiện bản thân."
+        ],
+        message: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”"
+      },
+
+      // --- 15 HỒ SƠ THÍ SINH BỔ SUNG ---
+      {
+        sbd: "PCT026001",
+        orderLabel: "Thí sinh nữ • 05",
+        gender: "female",
+        fullName: "Nguyễn Ngọc Mai Anh",
+        displayName: "NGUYỄN NGỌC MAI ANH",
+        className: "11 chuyên Văn",
+        hometown: "Đà Nẵng",
+        birthDate: "15/03/2009",
+        metrics: "164 cm / 48 kg",
+        featuredTalents: ["Múa", "Viết văn", "Dẫn chương trình"],
+        talentsFull: "Múa, viết văn, dẫn chương trình",
+        hobbies: "Đọc sách, vẽ tranh, du lịch.",
+        motto: "“Hãy để tri thức làm nên vẻ đẹp và lòng tử tế tạo nên giá trị của mỗi người.”",
+        avatarFallback: createPortraitDataUrl("MA", "#f472b6", "#2b1636"),
+        intro: [
+          "Mai Anh là cô gái yêu thích văn học và nghệ thuật. Mình luôn tìm kiếm những điều đẹp đẽ trong cuộc sống thông qua từng trang sách và những hoạt động sáng tạo."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì học sinh giỏi Văn cấp trường.",
+          "Giải Ba cuộc thi viết cảm nhận sách.",
+          "Thành viên CLB Văn học."
+        ],
+        perspective: [
+          "Vẻ đẹp thực sự bắt nguồn từ tri thức, lòng nhân ái và sự tự tin."
+        ],
+        message: "“Hãy để tri thức làm nên vẻ đẹp và lòng tử tế tạo nên giá trị của mỗi người.”"
+      },
+      {
+        sbd: "PCT026002",
+        orderLabel: "Thí sinh nam • 06",
+        gender: "male",
+        fullName: "Trần Quốc Bảo",
+        displayName: "TRẦN QUỐC BẢO",
+        className: "12 chuyên Lý",
+        hometown: "Quảng Nam",
+        birthDate: "21/08/2008",
+        metrics: "178 cm / 66 kg",
+        featuredTalents: ["Bóng đá", "Guitar", "Thuyết trình"],
+        talentsFull: "Bóng đá, guitar, thuyết trình",
+        hobbies: "Thể thao, công nghệ, âm nhạc.",
+        motto: "“Không ngừng tiến bước, không ngừng hoàn thiện và luôn sống hết mình với tuổi trẻ.”",
+        avatarFallback: createPortraitDataUrl("QB", "#60a5fa", "#14294a"),
+        intro: [
+          "Quốc Bảo là người năng động, yêu thích khám phá khoa học và luôn sẵn sàng thử sức với những trải nghiệm mới. Mình tin rằng tuổi trẻ là hành trình không ngừng học hỏi."
+        ],
+        achievements: [
+          "Học sinh Giỏi hai năm liên tiếp.",
+          "Giải Ba học sinh giỏi Vật lý cấp thành phố.",
+          "Đội trưởng đội bóng đá khối 12.",
+          "Thành viên CLB STEM."
+        ],
+        perspective: [
+          "Nét đẹp học đường là sự kết hợp giữa trí tuệ, bản lĩnh và tinh thần trách nhiệm."
+        ],
+        message: "“Không ngừng tiến bước, không ngừng hoàn thiện và luôn sống hết mình với tuổi trẻ.”"
+      },
+      {
+        sbd: "PCT026007",
+        orderLabel: "Thí sinh nữ • 07",
+        gender: "female",
+        fullName: "Lê Hoàng Yến Nhi",
+        displayName: "LÊ HOÀNG YẾN NHI",
+        className: "11 chuyên Anh",
+        hometown: "Đà Nẵng",
+        birthDate: "12/06/2009",
+        metrics: "166 cm / 49 kg",
+        featuredTalents: ["Piano", "Hùng biện tiếng Anh", "IELTS 7.5"],
+        talentsFull: "Piano, hùng biện tiếng Anh",
+        hobbies: "Đọc tiểu thuyết, nhiếp ảnh, du lịch.",
+        motto: "“Hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”",
+        avatarFallback: createPortraitDataUrl("YN", "#fb7185", "#31152b"),
+        intro: [
+          "Yến Nhi yêu thích ngoại ngữ, âm nhạc và những nền văn hóa khác nhau. Mình mong muốn sử dụng kiến thức để kết nối mọi người và lan tỏa những điều tích cực."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì hùng biện tiếng Anh cấp trường.",
+          "IELTS 7.5.",
+          "Thành viên CLB Tiếng Anh."
+        ],
+        perspective: [
+          "Vẻ đẹp học đường là sự hòa quyện giữa tri thức, tâm hồn và sự tự tin."
+        ],
+        message: "“Hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”"
+      },
+      {
+        sbd: "PCT026008",
+        orderLabel: "Thí sinh nam • 08",
+        gender: "male",
+        fullName: "Phạm Minh Khôi",
+        displayName: "PHẠM MINH KHÔI",
+        className: "12 chuyên Toán",
+        hometown: "Đà Nẵng",
+        birthDate: "08/11/2008",
+        metrics: "179 cm / 67 kg",
+        featuredTalents: ["Guitar", "Bóng rổ", "Lập trình"],
+        talentsFull: "Guitar, bóng rổ, lập trình",
+        hobbies: "Khoa học, thể thao, âm nhạc.",
+        motto: "“Dám thử thách, dám thể hiện và không ngừng trưởng thành.”",
+        avatarFallback: createPortraitDataUrl("MK", "#38bdf8", "#102b44"),
+        intro: [
+          "Minh Khôi là chàng trai yêu thích tư duy logic và những thử thách mới. Ngoài học tập, mình luôn dành thời gian cho bóng rổ và âm nhạc."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba học sinh giỏi Toán cấp thành phố.",
+          "Giải Nhì Olympic Toán cấp trường.",
+          "Thành viên CLB Bóng rổ."
+        ],
+        perspective: [
+          "Vẻ đẹp nam sinh nằm ở trí tuệ, bản lĩnh và cách sống có trách nhiệm."
+        ],
+        message: "“Dám thử thách, dám thể hiện và không ngừng trưởng thành.”"
+      },
+      {
+        sbd: "PCT026009",
+        orderLabel: "Thí sinh nữ • 09",
+        gender: "female",
+        fullName: "Võ Khánh Linh",
+        displayName: "VÕ KHÁNH LINH",
+        className: "10 chuyên Sinh",
+        hometown: "Huế",
+        birthDate: "19/04/2010",
+        metrics: "162 cm / 47 kg",
+        featuredTalents: ["Thanh nhạc", "Vẽ tranh", "HSG Quốc gia Hóa"],
+        talentsFull: "Thanh nhạc, vẽ tranh",
+        hobbies: "Thiên nhiên, đọc sách, tình nguyện.",
+        motto: "“Một hành động đẹp hôm nay có thể tạo nên một ngày mai tốt đẹp hơn.”",
+        avatarFallback: createPortraitDataUrl("KL", "#c084fc", "#28173d"),
+        intro: [
+          "Khánh Linh là cô gái yêu thiên nhiên và có niềm đam mê với khoa học sự sống. Mình luôn mong muốn đóng góp những điều nhỏ bé để xây dựng môi trường học đường xanh, sạch và thân thiện."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Khuyến khích cuộc thi vẽ tranh cấp trường.",
+          "Giải Ba môn Hóa học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Nhì văn nghệ học sinh.",
+          "Thành viên CLB Môi trường."
+        ],
+        perspective: [
+          "Nét đẹp học đường bắt đầu từ ý thức, sự sẻ chia và tình yêu thương."
+        ],
+        message: "“Một hành động đẹp hôm nay có thể tạo nên một ngày mai tốt đẹp hơn.”"
+      },
+      {
+        sbd: "PCT026010",
+        orderLabel: "Thí sinh nam • 10",
+        gender: "male",
+        fullName: "Nguyễn Đức Anh",
+        displayName: "NGUYỄN ĐỨC ANH",
+        className: "11 chuyên Tin",
+        hometown: "Quảng Ngãi",
+        birthDate: "03/02/2009",
+        metrics: "175 cm / 63 kg",
+        featuredTalents: ["Lập trình", "Cờ vua", "HSG Quốc gia Tin"],
+        talentsFull: "Lập trình, cờ vua",
+        hobbies: "Công nghệ, đọc sách, chạy bộ.",
+        motto: "“Sáng tạo hôm nay, kiến tạo tương lai.”",
+        avatarFallback: createPortraitDataUrl("ĐA", "#34d399", "#103238"),
+        intro: [
+          "Đức Anh có niềm đam mê đặc biệt với công nghệ và sáng tạo. Mình thích biến những ý tưởng thành sản phẩm hữu ích thông qua lập trình."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì Tin học cấp trường.",
+          "Giải Nhì môn Tin học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Ba cuộc thi sáng tạo khoa học trẻ.",
+          "Thành viên CLB Tin học."
+        ],
+        perspective: [
+          "Người học sinh đẹp là người biết sử dụng kiến thức để tạo ra giá trị cho cộng đồng."
+        ],
+        message: "“Sáng tạo hôm nay, kiến tạo tương lai.”"
+      },
+      {
+        sbd: "PCT026011",
+        orderLabel: "Thí sinh nữ • 11",
+        gender: "female",
+        fullName: "Đặng Thảo Vy",
+        displayName: "ĐẶNG THẢO VY",
+        className: "12 chuyên Hóa",
+        hometown: "Đà Nẵng",
+        birthDate: "27/09/2008",
+        metrics: "165 cm / 50 kg",
+        featuredTalents: ["Nhảy hiện đại", "MC", "HSG Quốc gia Hóa"],
+        talentsFull: "Nhảy hiện đại, MC",
+        hobbies: "Làm bánh, âm nhạc, thiện nguyện.",
+        motto: "“Hãy mỉm cười, tỏa sáng và lan tỏa niềm vui đến mọi người.”",
+        avatarFallback: createPortraitDataUrl("TV", "#f472b6", "#2c1738"),
+        intro: [
+          "Thảo Vy là cô gái vui vẻ, tự tin và yêu thích các hoạt động tập thể. Mình luôn muốn truyền năng lượng tích cực đến những người xung quanh."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất môn Hóa học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Nhì Kỳ thi Hóa học Trẻ THPT.",
+          "Giải Nhì Cuộc thi PCTChem.",
+          "Giải Nhất cuộc thi MC cấp trường.",
+          "Giải Ba văn nghệ học sinh.",
+          "Ban chủ nhiệm CLB Truyền thông."
+        ],
+        perspective: [
+          "Vẻ đẹp không chỉ nằm ở ngoại hình mà còn thể hiện qua sự tự tin và lòng nhân ái."
+        ],
+        message: "“Hãy mỉm cười, tỏa sáng và lan tỏa niềm vui đến mọi người.”"
+      },
+      {
+        sbd: "PCT026012",
+        orderLabel: "Thí sinh nam • 12",
+        gender: "male",
+        fullName: "Bùi Gia Huy",
+        displayName: "BÙI GIA HUY",
+        className: "10 chuyên Toán",
+        hometown: "Quảng Trị",
+        birthDate: "11/12/2010",
+        metrics: "172 cm / 60 kg",
+        featuredTalents: ["Bóng chuyền", "Piano", "Toán học"],
+        talentsFull: "Bóng chuyền, piano",
+        hobbies: "Toán học, du lịch, thể thao.",
+        motto: "“Thành công không đến từ may mắn mà từ những nỗ lực mỗi ngày.”",
+        avatarFallback: createPortraitDataUrl("GH", "#60a5fa", "#152c4d"),
+        intro: [
+          "Gia Huy là học sinh năng động, yêu thích khám phá và luôn hào hứng với những thử thách. Mình tin rằng sự kiên trì là chìa khóa để đạt được mục tiêu."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất Toán cấp trường.",
+          "Giải Nhì bóng chuyền học sinh.",
+          "Thành viên CLB Thể thao."
+        ],
+        perspective: [
+          "Nét đẹp học đường thể hiện qua tinh thần học hỏi và sự đoàn kết."
+        ],
+        message: "“Thành công không đến từ may mắn mà từ những nỗ lực mỗi ngày.”"
+      },
+      {
+        sbd: "PCT026013",
+        orderLabel: "Thí sinh nữ • 13",
+        gender: "female",
+        fullName: "Phan Minh Châu",
+        displayName: "PHAN MINH CHÂU",
+        className: "11 chuyên Sử",
+        hometown: "Quảng Nam",
+        birthDate: "05/05/2009",
+        metrics: "163 cm / 48 kg",
+        featuredTalents: ["Kể chuyện", "Đàn tranh", "Di sản văn hóa"],
+        talentsFull: "Kể chuyện, đàn tranh",
+        hobbies: "Lịch sử, văn hóa, nhiếp ảnh.",
+        motto: "“Hiểu về quá khứ để tự tin xây dựng tương lai.”",
+        avatarFallback: createPortraitDataUrl("MC", "#e879f9", "#2e153b"),
+        intro: [
+          "Minh Châu yêu thích lịch sử và những giá trị văn hóa truyền thống. Mình mong muốn góp phần gìn giữ bản sắc dân tộc bằng những hoạt động sáng tạo của tuổi trẻ."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì học sinh giỏi Lịch sử cấp trường.",
+          "Giải Ba cuộc thi tìm hiểu di sản văn hóa.",
+          "Thành viên CLB Văn hóa dân gian."
+        ],
+        perspective: [
+          "Vẻ đẹp học đường còn là sự trân trọng cội nguồn và bản sắc dân tộc."
+        ],
+        message: "“Hiểu về quá khứ để tự tin xây dựng tương lai.”"
+      },
+      {
+        sbd: "PCT026014",
+        orderLabel: "Thí sinh nam • 14",
+        gender: "male",
+        fullName: "Hoàng Nhật Nam",
+        displayName: "HOÀNG NHẬT NAM",
+        className: "12 chuyên Anh",
+        hometown: "Đà Nẵng",
+        birthDate: "17/07/2008",
+        metrics: "180 cm / 68 kg",
+        featuredTalents: ["Bóng rổ", "Hùng biện", "IELTS 7.0"],
+        talentsFull: "Bóng rổ, hùng biện",
+        hobbies: "Ngoại ngữ, âm nhạc, du lịch.",
+        motto: "“Hãy biến sự khác biệt thành sức mạnh của chính mình.”",
+        avatarFallback: createPortraitDataUrl("NN", "#38bdf8", "#112c46"),
+        intro: [
+          "Nhật Nam là người hòa đồng, thích giao tiếp và khám phá những điều mới mẻ. Mình luôn mong muốn được học hỏi từ những người có kinh nghiệm."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất hùng biện tiếng Anh cấp trường.",
+          "IELTS 7.0.",
+          "Đội phó đội bóng rổ."
+        ],
+        perspective: [
+          "Một nam sinh bản lĩnh cần có trí tuệ, sự tự tin và tinh thần trách nhiệm."
+        ],
+        message: "“Hãy biến sự khác biệt thành sức mạnh của chính mình.”"
+      },
+      {
+        sbd: "PCT026015",
+        orderLabel: "Thí sinh nữ • 15",
+        gender: "female",
+        fullName: "Trương Bảo Ngọc",
+        displayName: "TRƯƠNG BẢO NGỌC",
+        className: "10 chuyên Văn",
+        hometown: "Huế",
+        birthDate: "23/01/2010",
+        metrics: "161 cm / 46 kg",
+        featuredTalents: ["Piano", "Viết truyện", "Nghệ thuật"],
+        talentsFull: "Piano, viết truyện",
+        hobbies: "Văn học, hội họa, làm đồ thủ công.",
+        motto: "“Hãy dùng trái tim để cảm nhận và dùng tri thức để tỏa sáng.”",
+        avatarFallback: createPortraitDataUrl("BN", "#fb7185", "#30152c"),
+        intro: [
+          "Bảo Ngọc là cô gái nhẹ nhàng, yêu thích nghệ thuật và có tâm hồn sáng tạo. Mình thích lưu giữ những kỷ niệm đẹp qua từng trang viết."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba cuộc thi viết truyện ngắn.",
+          "Giải Nhì piano cấp trường.",
+          "Thành viên CLB Nghệ thuật."
+        ],
+        perspective: [
+          "Nét đẹp học đường là sự tinh tế trong suy nghĩ và chân thành trong cách đối xử."
+        ],
+        message: "“Hãy dùng trái tim để cảm nhận và dùng tri thức để tỏa sáng.”"
+      },
+      {
+        sbd: "PCT026016",
+        orderLabel: "Thí sinh nam • 16",
+        gender: "male",
+        fullName: "Đỗ Thành Đạt",
+        displayName: "ĐỖ THÀNH ĐẠT",
+        className: "11 chuyên Lý",
+        hometown: "Quảng Ngãi",
+        birthDate: "14/10/2009",
+        metrics: "177 cm / 65 kg",
+        featuredTalents: ["Cầu lông", "Nhiếp ảnh", "HSG Quốc gia Lý"],
+        talentsFull: "Cầu lông, nhiếp ảnh",
+        hobbies: "Khoa học, khám phá, thể thao.",
+        motto: "“Không ngừng đặt câu hỏi, không ngừng khám phá và không ngừng tiến bộ.”",
+        avatarFallback: createPortraitDataUrl("TĐ", "#34d399", "#103338"),
+        intro: [
+          "Thành Đạt yêu thích khoa học và luôn tò mò về thế giới xung quanh. Mình thích thử nghiệm, khám phá và học hỏi từ những điều nhỏ nhất."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba môn Vật lý Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Nhì Vật lý cấp trường.",
+          "Giải Ba cầu lông học sinh.",
+          "Thành viên CLB Khoa học."
+        ],
+        perspective: [
+          "Tri thức và tinh thần cầu tiến chính là vẻ đẹp bền vững nhất."
+        ],
+        message: "“Không ngừng đặt câu hỏi, không ngừng khám phá và không ngừng tiến bộ.”"
+      },
+      {
+        sbd: "PCT026017",
+        orderLabel: "Thí sinh nữ • 17",
+        gender: "female",
+        fullName: "Nguyễn Hà My",
+        displayName: "NGUYỄN HÀ MY",
+        className: "12 chuyên Địa",
+        hometown: "Đà Nẵng",
+        birthDate: "09/09/2008",
+        metrics: "167 cm / 50 kg",
+        featuredTalents: ["Nhảy múa", "MC", "HSG Quốc gia Địa"],
+        talentsFull: "Nhảy múa, MC, ngoại ngữ",
+        hobbies: "Du lịch, khám phá địa lý, thiện nguyện.",
+        motto: "“Đi để khám phá, học để trưởng thành và sống để sẻ chia.”",
+        avatarFallback: createPortraitDataUrl("HM", "#f472b6", "#2b1636"),
+        intro: [
+          "Hà My là người cởi mở, yêu thích khám phá thế giới và tìm hiểu những nét đẹp văn hóa ở nhiều vùng miền."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất cuộc thi thuyết trình địa lý.",
+          "Giải Nhất môn Địa lý Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Nhì cuộc thi dẫn chương trình.",
+          "Thành viên CLB Tình nguyện."
+        ],
+        perspective: [
+          "Vẻ đẹp của học sinh nằm ở sự hiểu biết, lòng nhân ái và trách nhiệm với xã hội."
+        ],
+        message: "“Đi để khám phá, học để trưởng thành và sống để sẻ chia.”"
+      },
+      {
+        sbd: "PCT026018",
+        orderLabel: "Thí sinh nam • 18",
+        gender: "male",
+        fullName: "Lý Minh Quân",
+        displayName: "LÝ MINH QUÂN",
+        className: "10 chuyên Tin",
+        hometown: "Đà Nẵng",
+        birthDate: "29/06/2010",
+        metrics: "174 cm / 62 kg",
+        featuredTalents: ["Lập trình", "Cờ vua", "HSG Quốc gia Tin"],
+        talentsFull: "Lập trình, cờ vua, bóng đá",
+        hobbies: "Robot, trò chơi trí tuệ, công nghệ.",
+        motto: "“Hãy dùng công nghệ để tạo nên những thay đổi tích cực.”",
+        avatarFallback: createPortraitDataUrl("MQ", "#60a5fa", "#14294a"),
+        intro: [
+          "Minh Quân là học sinh yêu công nghệ và thích tìm tòi những giải pháp sáng tạo. Mình mong muốn trở thành kỹ sư công nghệ trong tương lai."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất cuộc thi Tin học cấp trường.",
+          "Giải Nhì môn Tin học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Ba cờ vua học sinh.",
+          "Thành viên CLB STEM."
+        ],
+        perspective: [
+          "Học sinh hiện đại cần có tư duy sáng tạo, bản lĩnh và tinh thần hợp tác."
+        ],
+        message: "“Hãy dùng công nghệ để tạo nên những thay đổi tích cực.”"
+      },
+      {
+        sbd: "PCT026019",
+        orderLabel: "Thí sinh nữ • 19",
+        gender: "female",
+        fullName: "Hồ Phương Thảo",
+        displayName: "HỒ PHƯƠNG THẢO",
+        className: "11 chuyên Toán",
+        hometown: "Quảng Nam",
+        birthDate: "16/02/2009",
+        metrics: "165 cm / 49 kg",
+        featuredTalents: ["Thanh nhạc", "Múa", "HSG Quốc gia Toán"],
+        talentsFull: "Thanh nhạc, múa, Toán học",
+        hobbies: "Đọc sách, âm nhạc, hoạt động cộng đồng.",
+        motto: "“Mỗi ngày đến trường là một cơ hội để học hỏi, yêu thương và tỏa sáng.”",
+        avatarFallback: createPortraitDataUrl("PT", "#c084fc", "#28173d"),
+        intro: [
+          "Phương Thảo là cô gái yêu thích học tập và nghệ thuật. Mình luôn cố gắng cân bằng giữa việc trau dồi tri thức và phát triển những năng khiếu cá nhân."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhất môn Toán học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
+          "Giải Nhì học sinh giỏi Toán cấp trường.",
+          "Giải Nhất cuộc thi văn nghệ học sinh.",
+          "Thành viên CLB Âm nhạc."
+        ],
+        perspective: [
+          "Vẻ đẹp học đường đến từ sự tự tin, lòng biết ơn và khát vọng hoàn thiện bản thân."
+        ],
+        message: "“Mỗi ngày đến trường là một cơ hội để học hỏi, yêu thương và tỏa sáng.”"
+      }
+    ];
+
+    let currentVotes = {};
+    CANDIDATES.forEach(c => { currentVotes[c.sbd] = 0; });
+    let previousVotes = { ...currentVotes };
+
+    let activeGenderFilter = "all";
+    let activeSearchQuery = "";
     let pendingCandidate = null;
     let isSubmitting = false;
+    let isVotingExpired = false;
 
-    // Tạo hoặc lấy mã định danh thiết bị
+    function getAvatarSrc(sbd) {
+      const customUrl = MEDIA_CONFIG.avatars[sbd];
+      if (customUrl && customUrl.trim()) return customUrl.trim();
+      const found = CANDIDATES.find(c => c.sbd === sbd);
+      return found ? found.avatarFallback : createPortraitDataUrl("PCT", "#f6d365", "#112240");
+    }
+
+    function handleAvatarError(imgEl, sbd) {
+      const found = CANDIDATES.find(c => c.sbd === sbd);
+      const fallback = found ? found.avatarFallback : createPortraitDataUrl("PCT", "#f6d365", "#112240");
+      if (imgEl.src !== fallback) {
+        imgEl.src = fallback;
+      }
+    }
+
+    function applyMediaConfig() {
+      document.getElementById("votingPeriodBadge").innerHTML =
+        `<span>🗓️ Bình chọn:</span> <span class="window-accent">${VOTING_PERIOD_TEXT}</span>`;
+
+      if (MEDIA_CONFIG.schoolLogoUrl && MEDIA_CONFIG.schoolLogoUrl.trim()) {
+        document.getElementById("schoolLogoImg").src = MEDIA_CONFIG.schoolLogoUrl.trim();
+      }
+      if (MEDIA_CONFIG.contestLogoUrl && MEDIA_CONFIG.contestLogoUrl.trim()) {
+        document.getElementById("contestLogoImg").src = MEDIA_CONFIG.contestLogoUrl.trim();
+      }
+      if (MEDIA_CONFIG.bannerBgUrl && MEDIA_CONFIG.bannerBgUrl.trim()) {
+        document.getElementById("heroBgLayer").style.backgroundImage =
+          `linear-gradient(115deg, rgba(5, 13, 26, 0.9) 0%, rgba(10, 25, 47, 0.75) 55%, rgba(5, 13, 26, 0.88) 100%), url("${MEDIA_CONFIG.bannerBgUrl.trim()}")`;
+      }
+    }
+
+    function getFilteredCandidates() {
+      const q = activeSearchQuery.trim().toLowerCase();
+      return CANDIDATES.filter(c => {
+        const matchGender = activeGenderFilter === "all" || c.gender === activeGenderFilter;
+        if (!matchGender) return false;
+        if (!q) return true;
+        return (
+          c.fullName.toLowerCase().includes(q) ||
+          c.sbd.toLowerCase().includes(q) ||
+          c.className.toLowerCase().includes(q) ||
+          c.hometown.toLowerCase().includes(q) ||
+          c.talentsFull.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function setGenderFilter(filterVal, btnEl) {
+      activeGenderFilter = filterVal;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCandidateCards();
+      renderVotesUI();
+    }
+
+    function handleSearchChange(val) {
+      activeSearchQuery = val || "";
+      renderCandidateCards();
+      renderVotesUI();
+    }
+
+    function renderCandidateCards() {
+      const grid = document.getElementById("candidatesSection");
+      const list = getFilteredCandidates();
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-filter-box">
+            Không tìm thấy thí sinh phù hợp với bộ lọc hiện tại.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const avatarSrc = getAvatarSrc(c.sbd);
+        const talentBadges = c.featuredTalents
+          .map(t => `<span class="talent-tag">✦ ${t}</span>`)
+          .join("");
+        const previewItems = c.achievements
+          .slice(0, 2)
+          .map(item => `<li>${item}</li>`)
+          .join("");
+
+        return `
+          <article class="candidate-card" id="card-${c.sbd}">
+            <div class="card-banner ${c.gender}">
+              <div class="avatar-wrapper">
+                <div class="avatar-inner">
+                  <img src="${avatarSrc}" alt="Ảnh chân dung ${c.fullName}" loading="lazy" onerror="handleAvatarError(this, '${c.sbd}')" />
+                </div>
+                <span class="sbd-pill">${c.sbd}</span>
+              </div>
+              <div class="candidate-header-info">
+                <span class="gender-tag ${c.gender}">${c.orderLabel}</span>
+                <h2 class="candidate-name">${c.displayName}</h2>
+                <div class="candidate-class">${c.className}</div>
+                <div class="talent-tags">${talentBadges}</div>
+              </div>
+            </div>
+
+            <div class="vote-box">
+              <div class="vote-counter-group">
+                <span class="vote-number" id="votes-${c.sbd}">0</span>
+                <span class="vote-unit">phiếu</span>
+                <span class="vote-percent" id="pct-${c.sbd}">0,0%</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-detail" onclick="openProfileModal('${c.sbd}')">
+                  🔍 Hồ sơ chi tiết
+                </button>
+                <button class="btn-vote" id="btn-${c.sbd}" onclick="openConfirmModal('${c.sbd}', '${c.fullName}')">
+                  ★ Bình chọn
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="motto-banner">${c.motto}</div>
+
+              <div class="quick-stats-grid">
+                <div class="stat-line">
+                  <span class="k">Quê quán</span>
+                  <span class="v">${c.hometown}</span>
+                </div>
+                <div class="stat-line">
+                  <span class="k">Chiều cao / Cân nặng</span>
+                  <span class="v">${c.metrics}</span>
+                </div>
+              </div>
+
+              <p class="intro-excerpt">${c.intro[0]}</p>
+
+              <ul class="highlight-preview">${previewItems}</ul>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openProfileModal(sbd) {
+      const c = CANDIDATES.find(item => item.sbd === sbd);
+      if (!c) return;
+
+      const avatarSrc = getAvatarSrc(c.sbd);
+      const introHtml = c.intro.map(p => `<p>${p}</p>`).join("");
+      const achHtml = c.achievements.map(a => `<li>${a}</li>`).join("");
+      const perspHtml = c.perspective.map(p => `<p>${p}</p>`).join("");
+
+      document.getElementById("profileModalContent").innerHTML = `
+        <div class="profile-modal-header">
+          <div class="profile-modal-identity">
+            <div class="profile-modal-avatar">
+              <img src="${avatarSrc}" alt="Ảnh chân dung ${c.fullName}" onerror="handleAvatarError(this, '${c.sbd}')" />
+            </div>
+            <div>
+              <span class="gender-tag ${c.gender}">${c.orderLabel} • ${c.sbd}</span>
+              <h3 style="font-size: 1.32rem; font-weight: 800; color: #fff;">${c.fullName}</h3>
+              <p style="font-size: 0.9rem; color: var(--gold-400); font-weight: 600;">${c.className} — Trường THPT Chuyên Phan Chu Trinh</p>
+            </div>
+          </div>
+          <button class="btn-close-modal" onclick="closeProfileModal()" aria-label="Đóng hồ sơ">✕</button>
+        </div>
+
+        <div class="detail-info-grid">
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Họ và tên</span><strong>${c.fullName}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Số báo danh</span><strong>${c.sbd}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Đơn vị lớp</span><strong>${c.className}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Quê quán</span><strong>${c.hometown}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Ngày sinh</span><strong>${c.birthDate}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Chiều cao / Cân nặng</span><strong>${c.metrics}</strong></div>
+          <div style="grid-column:1/-1;"><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Tài năng</span><strong>${c.talentsFull}</strong></div>
+          <div style="grid-column:1/-1;"><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Sở thích</span><strong>${c.hobbies}</strong></div>
+        </div>
+
+        <div class="detail-block">
+          <h4>Giới thiệu bản thân</h4>
+          ${introHtml}
+        </div>
+
+        <div class="detail-block">
+          <h4>Thành tích nổi bật</h4>
+          <ul class="detail-list">${achHtml}</ul>
+        </div>
+
+        <div class="detail-block">
+          <h4>Quan điểm về nét đẹp học đường</h4>
+          ${perspHtml}
+        </div>
+
+        <div class="detail-message">
+          <div class="detail-message-title">Thông điệp dự thi</div>
+          <p>${c.message}</p>
+        </div>
+
+        <div class="profile-modal-footer">
+          <button class="btn-modal-cancel" onclick="closeProfileModal()">Đóng</button>
+          <button class="btn-vote" ${isVotingExpired ? "disabled" : ""} onclick="closeProfileModal(); openConfirmModal('${c.sbd}', '${c.fullName}')">
+            ${isVotingExpired ? "Đã hết thời gian bình chọn" : "★ Bình chọn cho thí sinh này"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("profileModal").classList.add("active");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("active");
+    }
+
+    function handleProfileBackdropClick(e) {
+      if (e.target.id === "profileModal") closeProfileModal();
+    }
+
     function getDeviceId() {
       let id = localStorage.getItem("pct_2026_device_id");
       if (!id) {
@@ -1014,7 +2860,10 @@
       return id;
     }
 
-    // Lấy danh sách đã bình chọn trên thiết bị này (chỉ dùng khi bật giới hạn)
+    function createVoteTurnId(sbd) {
+      return `${getDeviceId()}-${sbd}-${Date.now()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    }
+
     function getVotedList() {
       if (!LIMIT_ONE_VOTE_PER_CANDIDATE) return [];
       try {
@@ -1033,7 +2882,6 @@
       }
     }
 
-    // Định dạng số theo chuẩn Việt Nam (dấu chấm ngăn cách hàng nghìn)
     function formatNumberVN(num) {
       return Number(num || 0).toLocaleString("vi-VN");
     }
@@ -1042,7 +2890,6 @@
       return val.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
     }
 
-    // Hiển thị thông báo Toast
     function showToast(message, isError = false) {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -1057,57 +2904,160 @@
       }, 3600);
     }
 
-    // Cập nhật giao diện số liệu bình chọn
-    function renderVotesUI() {
-      const v1 = Number(currentVotes.PCT026003) || 0;
-      const v2 = Number(currentVotes.PCT026004) || 0;
-      const total = v1 + v2;
+    function triggerBumpAnimation(el) {
+      if (!el) return;
+      el.classList.remove("vote-bump");
+      void el.offsetWidth;
+      el.classList.add("vote-bump");
+    }
 
-      document.getElementById("totalVotesCount").textContent = formatNumberVN(total);
-      document.getElementById("votes-PCT026003").textContent = formatNumberVN(v1);
-      document.getElementById("votes-PCT026004").textContent = formatNumberVN(v2);
+    function renderLeaderboardAndChart(total) {
+      const ranked = [...CANDIDATES]
+        .map(c => {
+          const count = Number(currentVotes[c.sbd]) || 0;
+          const pct = total > 0 ? (count / total) * 100 : 0;
+          return { ...c, count, pct };
+        })
+        .sort((a, b) => b.count - a.count);
 
-      let pct1 = 50;
-      let pct2 = 50;
-      let displayPct1 = 0;
-      let displayPct2 = 0;
+      const top3 = ranked.slice(0, 3);
+      const medals = ["🥇", "🥈", "🥉"];
 
-      if (total > 0) {
-        pct1 = (v1 / total) * 100;
-        pct2 = 100 - pct1;
-        displayPct1 = pct1;
-        displayPct2 = pct2;
-      }
+      document.getElementById("top3Grid").innerHTML = top3.map((item, idx) => {
+        const changed = (Number(currentVotes[item.sbd]) || 0) !== (Number(previousVotes[item.sbd]) || 0);
+        return `
+          <div class="rank-item rank-${idx + 1}">
+            <div class="rank-left">
+              <span class="medal-badge">${medals[idx]}</span>
+              <div style="min-width:0;">
+                <div class="rank-name">${item.fullName}</div>
+                <div class="rank-sub">${item.sbd} • ${item.className}</div>
+              </div>
+            </div>
+            <div class="rank-right">
+              <div class="rank-votes ${changed ? "vote-bump" : ""}">${formatNumberVN(item.count)}</div>
+              <div class="rank-pct">${formatPercentVN(item.pct)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
 
-      document.getElementById("pct-PCT026003").textContent = formatPercentVN(displayPct1);
-      document.getElementById("pct-PCT026004").textContent = formatPercentVN(displayPct2);
+      document.getElementById("chartBarsList").innerHTML = CANDIDATES.map(c => {
+        const count = Number(currentVotes[c.sbd]) || 0;
+        const pct = total > 0 ? (count / total) * 100 : 0;
+        return `
+          <div class="chart-row">
+            <div class="chart-label" title="${c.fullName} (${c.sbd})">${c.sbd} • ${c.fullName}</div>
+            <div class="chart-track">
+              <div class="chart-fill fill-${c.gender}" style="width: ${pct.toFixed(2)}%;"></div>
+            </div>
+            <div class="chart-val">${formatPercentVN(pct)}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
-      document.getElementById("barFemale").style.width = pct1 + "%";
-      document.getElementById("barMale").style.width = pct2 + "%";
-      document.getElementById("barPctFemale").textContent = formatPercentVN(displayPct1);
-      document.getElementById("barPctMale").textContent = formatPercentVN(displayPct2);
-
-      // Cập nhật trạng thái nút bình chọn (luôn cho phép bình chọn tiếp khi LIMIT_ONE_VOTE_PER_CANDIDATE = false)
+    function updateVoteButtonsState() {
       const votedList = getVotedList();
-      ["PCT026003", "PCT026004"].forEach(sbd => {
-        const btn = document.getElementById("btn-" + sbd);
-        if (LIMIT_ONE_VOTE_PER_CANDIDATE && votedList.includes(sbd)) {
+      CANDIDATES.forEach(c => {
+        const btn = document.getElementById("btn-" + c.sbd);
+        if (!btn) return;
+        if (isVotingExpired) {
+          btn.disabled = true;
+          btn.classList.remove("voted");
+          btn.innerHTML = "🔒 Đã đóng bình chọn";
+        } else if (LIMIT_ONE_VOTE_PER_CANDIDATE && votedList.includes(c.sbd)) {
           btn.disabled = true;
           btn.classList.add("voted");
           btn.innerHTML = "✓ Đã bình chọn";
         } else {
           btn.disabled = false;
           btn.classList.remove("voted");
-          btn.innerHTML = "★ Bình chọn ngay";
+          btn.innerHTML = "★ Bình chọn";
+        }
+      });
+    }
+
+    function renderVotesUI() {
+      const total = CANDIDATES.reduce((sum, c) => sum + (Number(currentVotes[c.sbd]) || 0), 0);
+      const prevTotal = CANDIDATES.reduce((sum, c) => sum + (Number(previousVotes[c.sbd]) || 0), 0);
+
+      const totalEl = document.getElementById("totalVotesCount");
+      totalEl.textContent = formatNumberVN(total);
+      if (total !== prevTotal) triggerBumpAnimation(totalEl);
+
+      CANDIDATES.forEach(c => {
+        const count = Number(currentVotes[c.sbd]) || 0;
+        const prevCount = Number(previousVotes[c.sbd]) || 0;
+        const pct = total > 0 ? (count / total) * 100 : 0;
+
+        const voteEl = document.getElementById("votes-" + c.sbd);
+        const pctEl = document.getElementById("pct-" + c.sbd);
+        if (voteEl) {
+          voteEl.textContent = formatNumberVN(count);
+          if (count !== prevCount) triggerBumpAnimation(voteEl);
+        }
+        if (pctEl) {
+          pctEl.textContent = formatPercentVN(pct);
         }
       });
 
-      const now = new Date();
-      document.getElementById("lastUpdatedText").textContent =
-        "Cập nhật: " + now.toLocaleTimeString("vi-VN");
+      renderLeaderboardAndChart(total);
+      updateVoteButtonsState();
+
+      const timeStr = new Date().toLocaleTimeString("vi-VN");
+      document.getElementById("lastUpdatedText").textContent = "Cập nhật gần nhất: " + timeStr;
+      document.getElementById("scoreboardUpdatedText").textContent = "Cập nhật gần nhất: " + timeStr;
+
+      previousVotes = { ...currentVotes };
     }
 
-    // Tải dữ liệu bình chọn từ Google Sheets
+    function setCountdownDigit(elId, newText) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (el.textContent !== newText) {
+        el.textContent = newText;
+        el.classList.remove("tick-pop");
+        void el.offsetWidth;
+        el.classList.add("tick-pop");
+        setTimeout(() => el.classList.remove("tick-pop"), 240);
+      }
+    }
+
+    function updateCountdown() {
+      const targetTime = new Date(VOTING_DEADLINE_ISO).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const badge = document.getElementById("countdownStatusBadge");
+
+      if (Number.isNaN(targetTime) || diff <= 0) {
+        isVotingExpired = true;
+        setCountdownDigit("cdDays", "00");
+        setCountdownDigit("cdHours", "00");
+        setCountdownDigit("cdMinutes", "00");
+        setCountdownDigit("cdSeconds", "00");
+        badge.textContent = "Đã hết hạn";
+        badge.classList.add("closed");
+        updateVoteButtonsState();
+        return;
+      }
+
+      isVotingExpired = false;
+      badge.textContent = "Đang mở";
+      badge.classList.remove("closed");
+
+      const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+      setCountdownDigit("cdDays", days);
+      setCountdownDigit("cdHours", hours);
+      setCountdownDigit("cdMinutes", minutes);
+      setCountdownDigit("cdSeconds", seconds);
+    }
+
     async function fetchVotes(manual = false) {
       const statusText = document.getElementById("syncStatusText");
       if (!APPS_SCRIPT_URL) {
@@ -1122,8 +3072,9 @@
         const data = await response.json();
 
         if (data && data.status === "success" && data.votes) {
-          currentVotes.PCT026003 = Number(data.votes.PCT026003) || 0;
-          currentVotes.PCT026004 = Number(data.votes.PCT026004) || 0;
+          CANDIDATES.forEach(c => {
+            currentVotes[c.sbd] = Number(data.votes[c.sbd]) || 0;
+          });
           statusText.textContent = "Đã kết nối trực tuyến";
           renderVotesUI();
           if (manual) showToast("Đã cập nhật số phiếu mới nhất từ hệ thống!");
@@ -1134,8 +3085,12 @@
       }
     }
 
-    // Mở hộp thoại xác nhận tùy chỉnh
     function openConfirmModal(sbd, hoTen) {
+      if (isVotingExpired) {
+        showToast("Thời gian bình chọn đã kết thúc, chức năng bình chọn đã khóa.", true);
+        return;
+      }
+
       const votedList = getVotedList();
       if (LIMIT_ONE_VOTE_PER_CANDIDATE && votedList.includes(sbd)) {
         showToast("Bạn đã bình chọn cho thí sinh " + hoTen + " rồi!", true);
@@ -1153,13 +3108,17 @@
       pendingCandidate = null;
     }
 
-    // Gửi phiếu bình chọn lên Google Apps Script
     async function executeVote() {
       if (!pendingCandidate || isSubmitting) return;
+      if (isVotingExpired) {
+        closeConfirmModal();
+        showToast("Thời gian bình chọn đã kết thúc!", true);
+        return;
+      }
+
       const { sbd, hoTen } = pendingCandidate;
       closeConfirmModal();
 
-      // Nếu chưa dán URL Apps Script, chạy mô phỏng cục bộ để kiểm thử giao diện
       if (!APPS_SCRIPT_URL) {
         currentVotes[sbd] = (currentVotes[sbd] || 0) + 1;
         markAsVoted(sbd);
@@ -1170,9 +3129,11 @@
 
       isSubmitting = true;
       const btn = document.getElementById("btn-" + sbd);
-      const originalText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = "Đang gửi phiếu...";
+      const originalText = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = "Đang gửi...";
+      }
 
       try {
         const response = await fetch(APPS_SCRIPT_URL, {
@@ -1183,14 +3144,23 @@
           body: JSON.stringify({
             sbd: sbd,
             hoTen: hoTen,
-            deviceId: getDeviceId()
+            deviceId: getDeviceId(),
+            voteTurnId: createVoteTurnId(sbd),
+            allowMultiCandidate: true
           })
         });
 
         const result = await response.json();
         if (result && result.status === "success") {
-          currentVotes.PCT026003 = Number(result.votes.PCT026003) || 0;
-          currentVotes.PCT026004 = Number(result.votes.PCT026004) || 0;
+          if (result.votes) {
+            CANDIDATES.forEach(c => {
+              if (result.votes[c.sbd] !== undefined) {
+                currentVotes[c.sbd] = Number(result.votes[c.sbd]) || 0;
+              }
+            });
+          } else {
+            currentVotes[sbd] = (currentVotes[sbd] || 0) + 1;
+          }
           markAsVoted(sbd);
           renderVotesUI();
           showToast(`Cảm ơn bạn! Đã bình chọn thành công cho ${hoTen}.`);
@@ -1198,18 +3168,26 @@
           throw new Error(result.message || "Lỗi đồng bộ");
         }
       } catch (err) {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-        showToast("Gửi bình chọn thất bại. Vui lòng kiểm tra mạng và thử lại!", true);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+        showToast("Gửi bình chọn thất bại. Vui lòng kiểm tra mạng hoặc cấu hình Apps Script!", true);
       } finally {
         isSubmitting = false;
       }
     }
 
-    // Khởi chạy và tự động đồng bộ mỗi 8 giây để các thiết bị khác thấy cập nhật trực tiếp
     window.addEventListener("DOMContentLoaded", () => {
+      applyMediaConfig();
+      renderCandidateCards();
+      renderTimeline();
+      updateCountdown();
       renderVotesUI();
       fetchVotes(false);
+
+      setInterval(updateCountdown, 1000);
+      setInterval(renderTimeline, 60000);
       setInterval(() => fetchVotes(false), 8000);
     });
   </script>
