@@ -21,7 +21,7 @@
       --cyan-400: #64ffda;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --glass-bg: rgba(17, 34, 64, 0.72);
+      --glass-bg: rgba(17, 34, 64, 0.75);
       --glass-border: rgba(255, 255, 255, 0.14);
       --radius-lg: 22px;
       --radius-md: 14px;
@@ -61,7 +61,7 @@
     .glow-2 { bottom: -150px; right: -100px; background: var(--gold-500); }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 24px 20px 64px;
     }
@@ -308,7 +308,7 @@
       color: #ffffff;
     }
 
-    /* ĐỒNG HỒ ĐẾM NGƯỢC */
+    /* ĐỒNG HỒ ĐẾM NGƯỢC ĐÓNG CỔNG BÌNH CHỌN */
     .countdown-box {
       position: relative;
       background: linear-gradient(155deg, rgba(17, 34, 64, 0.86), rgba(5, 13, 26, 0.92));
@@ -473,7 +473,7 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* BẢNG XẾP HẠNG TRỰC TIẾP */
+    /* BẢNG ĐIỂM & XẾP HẠNG TRỰC TIẾP */
     .scoreboard {
       background: var(--glass-bg);
       backdrop-filter: blur(14px);
@@ -490,7 +490,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .scoreboard-title {
@@ -528,11 +528,35 @@
       font-size: 0.9rem;
     }
 
+    .formula-banner {
+      background: rgba(5, 13, 26, 0.52);
+      border: 1px solid rgba(246, 211, 101, 0.28);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .formula-banner strong {
+      color: var(--gold-300);
+    }
+
+    .formula-highlight {
+      color: var(--cyan-400);
+      font-weight: 700;
+    }
+
     .top3-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     @media (max-width: 820px) {
@@ -615,7 +639,7 @@
 
     .rank-votes {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--cyan-400);
     }
 
@@ -625,74 +649,66 @@
       font-weight: 600;
     }
 
-    .chart-section-title {
+    /* BẢNG ĐIỂM CHI TIẾT 19 THÍ SINH */
+    .score-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 13, 26, 0.55);
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 0.84rem;
+      min-width: 860px;
+    }
+
+    .score-table th {
+      background: rgba(29, 53, 87, 0.75);
+      color: var(--gold-300);
       font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-
-    .chart-bars-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 420px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .chart-row {
-      display: grid;
-      grid-template-columns: 225px 1fr 78px;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.84rem;
-    }
-
-    @media (max-width: 600px) {
-      .chart-row {
-        grid-template-columns: 132px 1fr 64px;
-        font-size: 0.78rem;
-      }
-    }
-
-    .chart-label {
-      font-weight: 600;
-      color: #e2e8f0;
+      text-align: center;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(246, 211, 101, 0.25);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .chart-track {
-      height: 10px;
-      background: rgba(5, 13, 26, 0.75);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    .score-table th.text-left,
+    .score-table td.text-left {
+      text-align: left;
     }
 
-    .chart-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    .score-table td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
     }
 
-    .fill-female { background: linear-gradient(90deg, #ec4899, #f472b6); }
-    .fill-male { background: linear-gradient(90deg, #3b82f6, #64ffda); }
+    .score-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
 
-    .chart-val {
-      text-align: right;
+    .score-table tbody tr.top-row {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .col-vote-score {
+      color: var(--cyan-400) !important;
       font-weight: 700;
-      color: var(--gold-400);
+    }
+
+    .col-final-score {
+      color: var(--gold-400) !important;
+      font-weight: 800;
+      font-size: 0.94rem;
     }
 
     @keyframes voteBump {
       0% { transform: scale(1); color: var(--cyan-400); }
-      45% { transform: scale(1.22); color: var(--gold-400); text-shadow: 0 0 14px rgba(246, 211, 101, 0.65); }
+      45% { transform: scale(1.2); color: var(--gold-400); text-shadow: 0 0 14px rgba(246, 211, 101, 0.65); }
       100% { transform: scale(1); color: var(--cyan-400); }
     }
 
@@ -971,11 +987,12 @@
     .vote-counter-group {
       display: flex;
       align-items: baseline;
-      gap: 7px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .vote-number {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--cyan-400);
       line-height: 1;
@@ -991,7 +1008,7 @@
       font-weight: 700;
       color: var(--gold-400);
       background: rgba(212, 175, 55, 0.14);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
@@ -1057,6 +1074,51 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    /* KHUNG ĐIỂM SỐ TRÊN THẺ THÍ SINH */
+    .card-score-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 10px 18px;
+      background: rgba(10, 25, 47, 0.72);
+      border-bottom: 1px solid var(--glass-border);
+      text-align: center;
+    }
+
+    .score-mini-item {
+      background: rgba(5, 13, 26, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 5px 4px;
+    }
+
+    .score-mini-item.final {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(246, 211, 101, 0.38);
+    }
+
+    .score-mini-lbl {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .score-mini-val {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .score-mini-item.vote-col .score-mini-val {
+      color: var(--cyan-400);
+    }
+
+    .score-mini-item.final .score-mini-val {
+      color: var(--gold-400);
     }
 
     .card-body {
@@ -1128,21 +1190,21 @@
       font-size: 0.78rem;
     }
 
-    /* TIMELINE DỌC — HÀNH TRÌNH TỎA SÁNG */
+    /* TIMELINE TINH GỌN — CÁC CHẶNG TRỌNG TÂM */
     .timeline-section {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(246, 211, 101, 0.25);
       border-radius: var(--radius-lg);
-      padding: 32px 26px 38px;
+      padding: 28px 26px 32px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
     }
 
     .timeline-header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 34px;
+      max-width: 680px;
+      margin: 0 auto 26px;
     }
 
     .timeline-kicker {
@@ -1156,116 +1218,45 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .timeline-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
       font-weight: 800;
       background: linear-gradient(135deg, #ffffff 15%, var(--gold-400) 85%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
-
-    .timeline-range {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--cyan-400);
       margin-bottom: 6px;
     }
 
     .timeline-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
-    .vertical-timeline {
-      position: relative;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 8px 0;
+    .compact-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
 
-    .vertical-timeline::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3px;
-      background: linear-gradient(180deg, var(--gold-400), var(--cyan-400), var(--gold-500));
-      border-radius: 999px;
-      box-shadow: 0 0 16px rgba(246, 211, 101, 0.25);
-    }
-
-    .timeline-row {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
-      width: 50%;
-      padding: 0 38px 34px 0;
-    }
-
-    .timeline-row:nth-child(even) {
-      margin-left: 50%;
-      justify-content: flex-start;
-      padding: 0 0 34px 38px;
-    }
-
-    .timeline-row:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-node {
-      position: absolute;
-      top: 18px;
-      right: -18px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--navy-950);
-      border: 2.5px solid var(--gold-400);
-      color: var(--gold-300);
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-      box-shadow: 0 0 0 5px rgba(17, 34, 64, 0.85), 0 0 16px rgba(246, 211, 101, 0.35);
-    }
-
-    .timeline-row:nth-child(even) .timeline-node {
-      left: -18px;
-      right: auto;
-    }
-
-    .timeline-row.is-active .timeline-node {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      box-shadow: 0 0 0 6px rgba(100, 255, 218, 0.2), 0 0 22px rgba(246, 211, 101, 0.75);
+    @media (max-width: 820px) {
+      .compact-timeline-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .timeline-card {
-      width: 100%;
       background: rgba(5, 13, 26, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: var(--radius-md);
-      padding: 20px 22px;
+      padding: 18px 20px;
       transition: var(--transition);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
-    .timeline-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(246, 211, 101, 0.48);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
-    }
-
-    .timeline-row.is-active .timeline-card {
+    .timeline-card.is-active {
       border-color: rgba(100, 255, 218, 0.5);
       background: linear-gradient(145deg, rgba(29, 53, 87, 0.52), rgba(5, 13, 26, 0.78));
     }
@@ -1280,28 +1271,22 @@
     }
 
     .timeline-date-chip {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--gold-300);
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(246, 211, 101, 0.35);
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-
-    .tl-status {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       padding: 3px 10px;
       border-radius: 999px;
     }
 
-    .tl-status.done {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.32);
+    .tl-status {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .tl-status.active {
@@ -1323,64 +1308,39 @@
     }
 
     .timeline-stage-title {
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
     .timeline-theme {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-style: italic;
       color: var(--cyan-400);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .timeline-points {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.85rem;
+      gap: 4px;
+      font-size: 0.83rem;
       color: #cbd5e1;
     }
 
     .timeline-points li {
-      padding-left: 16px;
+      padding-left: 14px;
       position: relative;
     }
 
     .timeline-points li::before {
       content: "•";
       position: absolute;
-      left: 2px;
+      left: 1px;
       color: var(--gold-400);
       font-weight: 800;
-    }
-
-    @media (max-width: 820px) {
-      .vertical-timeline::before {
-        left: 18px;
-        transform: none;
-      }
-
-      .timeline-row,
-      .timeline-row:nth-child(even) {
-        width: 100%;
-        margin-left: 0;
-        justify-content: flex-start;
-        padding: 0 0 26px 48px;
-      }
-
-      .timeline-row:last-child {
-        padding-bottom: 0;
-      }
-
-      .timeline-node,
-      .timeline-row:nth-child(even) .timeline-node {
-        left: 0;
-        right: auto;
-      }
     }
 
     footer {
@@ -1671,7 +1631,7 @@
   <div class="bg-glow glow-2"></div>
 
   <div class="container">
-    <!-- BANNER CUỘC THI & ĐỒNG HỒ ĐẾM NGƯỢC -->
+    <!-- BANNER CUỘC THI & ĐỒNG HỒ ĐẾM NGƯỢC ĐÓNG CỔNG BÌNH CHỌN -->
     <header class="hero-banner" id="heroBanner">
       <div class="hero-bg-layer" id="heroBgLayer"></div>
       <div class="hero-content">
@@ -1693,15 +1653,15 @@
           </div>
 
           <div class="voting-window-pill" id="votingPeriodBadge">
-            <span>🗓️ Bình chọn:</span>
-            <span class="window-accent">04/12 – 10/12/2026</span>
+            <span>🗓️ Cổng bình chọn:</span>
+            <span class="window-accent">Đóng 23:59 ngày 10/12/2026</span>
           </div>
         </div>
 
         <div class="hero-main-grid">
           <div>
             <div class="contest-title-wrap">
-              <div class="contest-kicker">✦ Hành Trình Tỏa Sáng • 17/11 – 15/12/2026 ✦</div>
+              <div class="contest-kicker">✦ Bình Chọn Trực Tuyến • Chung Kết 15/12/2026 ✦</div>
               <h1 class="contest-title">NÉT ĐẸP HỌC ĐƯỜNG 2026</h1>
               <div class="title-underline"></div>
             </div>
@@ -1710,17 +1670,17 @@
             </p>
             <div class="hero-actions">
               <a href="#candidatesToolbar" class="btn-explore">
-                ★ 19 Thí sinh dự thi
+                ★ Bình chọn 19 thí sinh
               </a>
-              <a href="#timelineSection" class="btn-secondary-nav">
-                🗓️ Xem Timeline
+              <a href="#scoreboardSection" class="btn-secondary-nav">
+                📊 Xem bảng điểm &amp; Xếp hạng
               </a>
             </div>
           </div>
 
           <div class="countdown-box" aria-live="polite">
             <div class="countdown-header">
-              <span>⏳ Đếm ngược kết thúc hành trình</span>
+              <span>⏳ Đếm ngược đóng cổng bình chọn</span>
               <span class="countdown-status-badge" id="countdownStatusBadge">Đang mở</span>
             </div>
             <div class="countdown-grid">
@@ -1742,7 +1702,7 @@
               </div>
             </div>
             <div class="countdown-deadline-note">
-              <span>Chung kết: <strong>15/12/2026</strong> • Chốt sổ: <strong>23:59</strong></span>
+              <span>Đóng cổng bình chọn: <strong>23:59 ngày 10/12/2026</strong></span>
               <span>Múi giờ: <strong>GMT+7</strong></span>
             </div>
           </div>
@@ -1761,10 +1721,10 @@
       </div>
     </header>
 
-    <!-- BẢNG XẾP HẠNG TRỰC TIẾP -->
+    <!-- BẢNG ĐIỂM & XẾP HẠNG TRỰC TIẾP -->
     <section class="scoreboard" id="scoreboardSection">
       <div class="scoreboard-header">
-        <div class="scoreboard-title">🏆 BẢNG XẾP HẠNG &amp; TỶ LỆ BÌNH CHỌN TRỰC TIẾP</div>
+        <div class="scoreboard-title">🏆 BẢNG ĐIỂM TỔNG HỢP &amp; XẾP HẠNG TRỰC TIẾP</div>
         <div class="scoreboard-meta">
           <span class="last-sync-chip" id="scoreboardUpdatedText">Cập nhật gần nhất: --:--:--</span>
           <div class="total-votes-badge">
@@ -1773,19 +1733,46 @@
         </div>
       </div>
 
+      <div class="formula-banner">
+        <div>
+          <strong>Công thức tính điểm:</strong>
+          <span class="formula-highlight">Điểm tổng kết = (TBC 3 tiêu chí TC1, TC2, TC3 × 70%) + (Điểm bình chọn × 30%)</span>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.8rem;">
+          * Điểm bình chọn (thang 10) quy đổi tự động theo tỷ lệ so với thí sinh có lượt vote cao nhất.
+        </div>
+      </div>
+
       <div class="top3-grid" id="top3Grid"></div>
 
-      <div class="chart-section-title">Biểu đồ tỷ lệ bình chọn toàn bộ 19 thí sinh</div>
-      <div class="chart-bars-list" id="chartBarsList"></div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>SBD</th>
+              <th class="text-left">Họ và tên</th>
+              <th title="Lan tỏa câu chuyện và tương tác cộng đồng">TC1<br><span style="font-weight:400;font-size:0.72rem;">Lan tỏa</span></th>
+              <th title="Tỏa sáng tài năng nghệ thuật, thể thao, ngoại ngữ, công nghệ...">TC2<br><span style="font-weight:400;font-size:0.72rem;">Tài năng</span></th>
+              <th title="Bản lĩnh học đường, chia sẻ quan điểm và giao tiếp">TC3<br><span style="font-weight:400;font-size:0.72rem;">Bản lĩnh</span></th>
+              <th>TBC 3 cột<br><span style="font-weight:400;font-size:0.72rem;">(70%)</span></th>
+              <th>Lượt vote</th>
+              <th>Điểm vote<br><span style="font-weight:400;font-size:0.72rem;">(30%)</span></th>
+              <th>ĐIỂM TỔNG KẾT</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- DANH SÁCH 19 THÍ SINH -->
     <div class="section-heading-bar">
       <div>
         <h2>Danh Sách 19 Thí Sinh Dự Thi</h2>
-        <p>Gồm 4 thí sinh ban đầu và 15 hồ sơ bổ sung — chọn lọc theo giới tính hoặc tìm theo tên, SBD, lớp</p>
+        <p>Điểm số của từng thí sinh được cập nhật tự động ngay khi có lượt bình chọn mới</p>
       </div>
-      <a href="#timelineSection" class="btn-secondary-nav">🗓️ Lộ trình 6 giai đoạn</a>
+      <a href="#timelineSection" class="btn-secondary-nav">🗓️ Lịch trình sắp tới</a>
     </div>
 
     <div class="filter-toolbar" id="candidatesToolbar">
@@ -1798,25 +1785,24 @@
         type="text"
         class="search-input"
         id="candidateSearchInput"
-        placeholder="Tìm tên, SBD (PCT026003...), lớp..."
+        placeholder="Tìm tên, SBD (PCT026001...), lớp..."
         oninput="handleSearchChange(this.value)"
       />
     </div>
 
     <main class="candidates-grid" id="candidatesSection"></main>
 
-    <!-- TIMELINE DỌC — HÀNH TRÌNH TỎA SÁNG -->
+    <!-- TIMELINE TINH GỌN (CHỈ GIỮ CÁC CHẶNG HIỆN TẠI & SẮP TỚI) -->
     <section class="timeline-section" id="timelineSection">
       <div class="timeline-header">
-        <span class="timeline-kicker">Lộ Trình Sự Kiện • 6 Giai Đoạn</span>
-        <h2 class="timeline-title">HÀNH TRÌNH TỎA SÁNG</h2>
-        <div class="timeline-range">17/11/2026 – 15/12/2026 • Nét Đẹp Học Đường 2026</div>
+        <span class="timeline-kicker">Lịch Trình Trọng Tâm</span>
+        <h2 class="timeline-title">CHẶNG ĐUA VỀ ĐÍCH</h2>
         <p class="timeline-sub">
-          Theo dõi các chặng phát động, ra mắt thí sinh, thể hiện tài năng – bản lĩnh, bình chọn trực tuyến, chuẩn bị và Đêm chung kết.
+          Các mốc thời gian quan trọng từ giai đoạn bình chọn trực tuyến đến Đêm chung kết 15/12/2026.
         </p>
       </div>
 
-      <div class="vertical-timeline" id="verticalTimelineList"></div>
+      <div class="compact-timeline-grid" id="compactTimelineList"></div>
     </section>
 
     <footer>
@@ -1851,92 +1837,81 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEfG5XFT4cZKm1Opp9VMNqlQx2hFqs0i5mLkfsuoRAMSOWhFKPZ7CgPEDx0jccJnwOLg/exec";
     const LIMIT_ONE_VOTE_PER_CANDIDATE = false;
 
-    const VOTING_DEADLINE_ISO = "2026-12-15T23:59:59+07:00";
-    const VOTING_PERIOD_TEXT = "04/12 – 10/12/2026 (Chung kết 15/12)";
+    // 1. MỐC ĐÓNG CỔNG BÌNH CHỌN: 23:59 NGÀY 10/12/2026 (GMT+7)
+    const VOTING_DEADLINE_ISO = "2026-12-10T23:59:59+07:00";
+    const VOTING_PERIOD_TEXT = "Đóng cổng 23:59 ngày 10/12/2026";
 
+    // 2. BẢNG ĐIỂM CHẤM THI (TC1, TC2, TC3) THEO BẢNG ĐIỂM CHÍNH THỨC
+    const JUDGE_SCORES = {
+      PCT026001: { tc1: 9.00, tc2: 9.20, tc3: 9.10 },
+      PCT026002: { tc1: 8.50, tc2: 8.80, tc3: 8.60 },
+      PCT026003: { tc1: 9.30, tc2: 9.50, tc3: 9.20 },
+      PCT026004: { tc1: 8.80, tc2: 9.00, tc3: 8.70 },
+      PCT026005: { tc1: 9.40, tc2: 9.30, tc3: 9.50 },
+      PCT026006: { tc1: 8.70, tc2: 8.90, tc3: 8.80 },
+      PCT026007: { tc1: 9.10, tc2: 9.00, tc3: 9.40 },
+      PCT026008: { tc1: 8.60, tc2: 8.70, tc3: 8.90 },
+      PCT026009: { tc1: 9.50, tc2: 9.40, tc3: 9.30 },
+      PCT026010: { tc1: 8.90, tc2: 9.10, tc3: 8.80 },
+      PCT026011: { tc1: 9.20, tc2: 9.30, tc3: 9.40 },
+      PCT026012: { tc1: 8.70, tc2: 8.50, tc3: 8.90 },
+      PCT026013: { tc1: 9.30, tc2: 9.10, tc3: 9.50 },
+      PCT026014: { tc1: 8.80, tc2: 9.20, tc3: 8.90 },
+      PCT026015: { tc1: 9.40, tc2: 9.60, tc3: 9.30 },
+      PCT026016: { tc1: 8.60, tc2: 8.90, tc3: 8.70 },
+      PCT026017: { tc1: 9.10, tc2: 9.30, tc3: 9.20 },
+      PCT026018: { tc1: 8.90, tc2: 8.80, tc3: 9.00 },
+      PCT026019: { tc1: 9.50, tc2: 9.20, tc3: 9.40 }
+    };
+
+    // 3. TIMELINE ĐÃ XÓA CÁC HOẠT ĐỘNG ĐÃ QUA, TẬP TRUNG VÀO BÌNH CHỌN & CHUNG KẾT
     const TIMELINE_STAGES = [
       {
-        step: "01",
-        dateRange: "17/11 – 21/11/2026",
-        startDate: "2026-11-17T00:00:00+07:00",
-        endDate: "2026-11-21T23:59:59+07:00",
-        title: "Khởi động – Phát động cuộc thi",
-        theme: "Chủ đề: Khởi đầu một hành trình thanh xuân",
-        isFinale: false,
-        highlights: [
-          "17/11: Chính thức phát động, công bố thể lệ và kế hoạch.",
-          "18/11 – 19/11: Tiếp nhận đăng ký, hình ảnh và hồ sơ thí sinh.",
-          "20/11 – 21/11: Tổng hợp danh sách và chuẩn bị truyền thông."
-        ]
-      },
-      {
-        step: "02",
-        dateRange: "22/11 – 27/11/2026",
-        startDate: "2026-11-22T00:00:00+07:00",
-        endDate: "2026-11-27T23:59:59+07:00",
-        title: "Bắt đầu cuộc thi – Ra mắt thí sinh",
-        theme: "Chủ đề: Mỗi gương mặt – Một màu sắc riêng",
-        isFinale: false,
-        highlights: [
-          "22/11: Ra mắt danh sách thí sinh chính thức & số báo danh.",
-          "23/11 – 25/11: Giới thiệu chân dung, lớp, sở trường và thành tích.",
-          "26/11 – 27/11: Lan tỏa câu chuyện và tương tác cộng đồng."
-        ]
-      },
-      {
-        step: "03",
         dateRange: "28/11 – 03/12/2026",
         startDate: "2026-11-28T00:00:00+07:00",
         endDate: "2026-12-03T23:59:59+07:00",
-        title: "Thể hiện bản thân – Tài năng và bản lĩnh",
-        theme: "Chủ đề: Không chỉ có vẻ đẹp, mà còn có tài năng và cá tính",
+        title: "Hoàn thiện tư liệu & Chuẩn bị mở cổng bình chọn",
+        theme: "Tổng hợp điểm đánh giá 3 tiêu chí (TC1, TC2, TC3)",
         isFinale: false,
         highlights: [
-          "28/11 – 29/11: Tỏa sáng tài năng nghệ thuật, thể thao, ngoại ngữ, công nghệ...",
-          "30/11 – 01/12: Bản lĩnh học đường, chia sẻ quan điểm và giao tiếp.",
-          "02/12 – 03/12: Tổng hợp dấu ấn và hoàn thiện tư liệu."
+          "Chốt điểm đánh giá năng lực, tài năng và bản lĩnh học đường (70% trọng số).",
+          "Kiểm tra danh sách 19 thí sinh và hệ thống đồng bộ bình chọn."
         ]
       },
       {
-        step: "04",
-        dateRange: "04/12 – 10/12/2026",
+        dateRange: "04/12 – 23:59 10/12/2026",
         startDate: "2026-12-04T00:00:00+07:00",
         endDate: "2026-12-10T23:59:59+07:00",
         title: "Bình chọn trực tuyến – Lan tỏa yêu thương",
-        theme: "Chủ đề: Mỗi lượt bình chọn là một lời động viên",
+        theme: "Chiếm 30% trọng số điểm tổng kết toàn cuộc thi",
         isFinale: false,
         highlights: [
-          "04/12: Chính thức mở cổng bình chọn và công bố thể lệ.",
-          "05/12 – 08/12: Bình chọn, theo dõi bảng xếp hạng & chia sẻ mã QR.",
-          "09/12 – 10/12: Đóng cổng, kiểm tra phiếu hợp lệ & chốt kết quả."
+          "Mở cổng bình chọn trực tuyến và cập nhật điểm tổng kết theo thời gian thực.",
+          "23:59 ngày 10/12: Đóng cổng bình chọn, rà soát phiếu hợp lệ & chốt điểm."
         ]
       },
       {
-        step: "05",
         dateRange: "11/12 – 14/12/2026",
         startDate: "2026-12-11T00:00:00+07:00",
         endDate: "2026-12-14T23:59:59+07:00",
-        title: "Công bố kết quả – Chuẩn bị chung kết",
-        theme: "Chủ đề: Sẵn sàng cho khoảnh khắc đáng nhớ",
+        title: "Công bố kết quả – Tổng duyệt chung kết",
+        theme: "Sẵn sàng cho khoảnh khắc đáng nhớ",
         isFinale: false,
         highlights: [
-          "11/12: Công bố kết quả bình chọn đã xác minh.",
-          "12/12 – 13/12: Hoàn thiện kịch bản, tiết mục, giao lưu và giải thưởng.",
-          "14/12: Tổng duyệt chương trình, sân khấu và hậu cần."
+          "11/12: Công bố bảng điểm xác minh sau bình chọn.",
+          "12/12 – 14/12: Tổng duyệt tiết mục, sân khấu và kịch bản Đêm chung kết."
         ]
       },
       {
-        step: "06",
         dateRange: "15/12/2026",
         startDate: "2026-12-15T00:00:00+07:00",
         endDate: "2026-12-15T23:59:59+07:00",
         title: "Đêm chung kết – Khoảnh khắc tỏa sáng",
-        theme: "Chủ đề: Vẻ đẹp của tuổi trẻ – Dấu ấn của thanh xuân",
+        theme: "Vẻ đẹp của tuổi trẻ – Dấu ấn của thanh xuân",
         isFinale: true,
         highlights: [
-          "Khai mạc & ra mắt thí sinh chung kết.",
-          "Trình diễn, thể hiện tài năng và giao lưu ứng xử.",
-          "Vinh danh, trao giải và chụp ảnh lưu niệm bế mạc."
+          "Trình diễn, thể hiện tài năng và giao lưu ứng xử trực tiếp.",
+          "Vinh danh, trao giải Nét Đẹp Học Đường 2026."
         ]
       }
     ];
@@ -1952,13 +1927,6 @@
           isCurrent: true
         };
       }
-      if (nowMs > endMs) {
-        return {
-          code: "done",
-          label: "Đã qua",
-          isCurrent: false
-        };
-      }
       return {
         code: stage.isFinale ? "finale" : "upcoming",
         label: stage.isFinale ? "Sự kiện chính" : "Sắp diễn ra",
@@ -1967,26 +1935,25 @@
     }
 
     function renderTimeline() {
-      const container = document.getElementById("verticalTimelineList");
+      const container = document.getElementById("compactTimelineList");
       if (!container) return;
       const nowMs = Date.now();
 
-      container.innerHTML = TIMELINE_STAGES.map(stage => {
+      const activeAndUpcoming = TIMELINE_STAGES.filter(stage => nowMs <= new Date(stage.endDate).getTime());
+
+      container.innerHTML = activeAndUpcoming.map(stage => {
         const st = getStageStatus(stage, nowMs);
         const pointsHtml = stage.highlights.map(pt => `<li>${pt}</li>`).join("");
 
         return `
-          <div class="timeline-row ${st.isCurrent ? "is-active" : ""}">
-            <div class="timeline-node">${stage.step}</div>
-            <div class="timeline-card">
-              <div class="timeline-card-top">
-                <span class="timeline-date-chip">${stage.dateRange}</span>
-                <span class="tl-status ${st.code}">${st.label}</span>
-              </div>
-              <h3 class="timeline-stage-title">${stage.title}</h3>
-              <div class="timeline-theme">${stage.theme}</div>
-              <ul class="timeline-points">${pointsHtml}</ul>
+          <div class="timeline-card ${st.isCurrent ? "is-active" : ""}">
+            <div class="timeline-card-top">
+              <span class="timeline-date-chip">${stage.dateRange}</span>
+              <span class="tl-status ${st.code}">${st.label}</span>
             </div>
+            <h3 class="timeline-stage-title">${stage.title}</h3>
+            <div class="timeline-theme">${stage.theme}</div>
+            <ul class="timeline-points">${pointsHtml}</ul>
           </div>
         `;
       }).join("");
@@ -2041,149 +2008,10 @@
       }
     };
 
-    // 4 thí sinh ban đầu (PCT026003 - PCT026006) + 15 hồ sơ thí sinh bổ sung (PCT026001, PCT026002, PCT026007 - PCT026019)
     const CANDIDATES = [
-      // --- 4 THÍ SINH BAN ĐẦU ---
-      {
-        sbd: "PCT026003",
-        orderLabel: "Thí sinh nữ • 01",
-        gender: "female",
-        fullName: "Lê Hoàng Yến Nhi",
-        displayName: "LÊ HOÀNG YẾN NHI",
-        className: "Lớp 11 chuyên Anh",
-        hometown: "Đà Nẵng",
-        birthDate: "12/06/2009",
-        metrics: "166 cm / 49 kg",
-        featuredTalents: ["Piano", "Thuyết trình tiếng Anh", "IELTS 7.5"],
-        talentsFull: "Piano, thuyết trình tiếng Anh",
-        hobbies: "Đọc tiểu thuyết, khám phá văn hóa, du lịch và nhiếp ảnh.",
-        motto: "“Be your own kind of beautiful.”",
-        avatarFallback: createPortraitDataUrl("YN", "#f472b6", "#2b1636"),
-        intro: [
-          "Xin chào mọi người! Mình là Yến Nhi, hiện đang là học sinh lớp 11 chuyên Anh của Trường THPT Chuyên Phan Chu Trinh.",
-          "Mình là một cô gái yêu thích sự sáng tạo, luôn tò mò trước những điều mới mẻ và đặc biệt có niềm đam mê với ngoại ngữ. Đối với mình, tiếng Anh không chỉ là một môn học mà còn là chiếc cầu nối giúp mình khám phá những nền văn hóa khác nhau và mở rộng thế giới quan.",
-          "Bên cạnh việc học tập, mình dành nhiều thời gian cho âm nhạc, đặc biệt là piano. Mình cũng yêu thích các hoạt động ngoại khóa, những chương trình giao lưu và các dự án cộng đồng dành cho học sinh."
-        ],
-        achievements: [
-          "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Nhì cuộc thi Hùng biện tiếng Anh cấp trường năm 2025.",
-          "IELTS 7.5.",
-          "Thành viên Câu lạc bộ Tiếng Anh.",
-          "Đại diện lớp tham gia chương trình giao lưu văn hóa học sinh năm 2025."
-        ],
-        perspective: [
-          "Với mình, nét đẹp học đường là sự kết hợp hài hòa giữa tri thức, ngoại hình và tâm hồn. Một người con gái có thể không cần trở nên hoàn hảo trong mắt tất cả mọi người, nhưng nhất định phải biết trân trọng giá trị của bản thân, có chính kiến và luôn nỗ lực phát triển mỗi ngày."
-        ],
-        message: "“Đừng chỉ cố gắng trở thành một phiên bản đẹp hơn trong mắt người khác, hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”"
-      },
-      {
-        sbd: "PCT026004",
-        orderLabel: "Thí sinh nam • 02",
-        gender: "male",
-        fullName: "Phạm Minh Khôi",
-        displayName: "PHẠM MINH KHÔI",
-        className: "Lớp 12 chuyên Toán",
-        hometown: "Đà Nẵng",
-        birthDate: "08/11/2008",
-        metrics: "179 cm / 67 kg",
-        featuredTalents: ["Guitar", "Bóng rổ", "Tư duy logic"],
-        talentsFull: "Guitar, bóng rổ, tư duy logic.",
-        hobbies: "Đọc sách khoa học, chơi thể thao, lập trình và âm nhạc.",
-        motto: "“Dream big, work hard, stay humble.”",
-        avatarFallback: createPortraitDataUrl("MK", "#60a5fa", "#14294a"),
-        intro: [
-          "Chào mọi người, mình là Minh Khôi, học sinh lớp 12 chuyên Toán, Trường THPT Chuyên Phan Chu Trinh.",
-          "Mình là người khá cởi mở, thích khám phá và luôn đặt ra những mục tiêu mới cho bản thân. Là một học sinh chuyên Toán, mình yêu thích tư duy logic, những bài toán thử thách và cảm giác chinh phục được một vấn đề tưởng chừng khó khăn.",
-          "Ngoài học tập, mình đặc biệt yêu thích bóng rổ và guitar. Nếu bóng rổ giúp mình rèn luyện tinh thần đồng đội, sự kiên trì thì âm nhạc lại là cách để mình cân bằng cảm xúc sau những giờ học căng thẳng.",
-          "Mình tham gia cuộc thi Nét Đẹp Học Đường 2026 với mong muốn bước ra khỏi vùng an toàn, thử sức ở một lĩnh vực mới và lưu giữ những kỷ niệm đáng nhớ trong quãng đời học sinh."
-        ],
-        achievements: [
-          "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Ba học sinh giỏi Toán cấp thành phố năm 2025.",
-          "Giải Nhì cuộc thi Olympic Toán cấp trường.",
-          "Thành viên Câu lạc bộ Bóng rổ.",
-          "Tham gia Ban Tổ chức chương trình văn nghệ chào mừng ngày Nhà giáo Việt Nam 20/11."
-        ],
-        perspective: [
-          "Mình tin rằng vẻ đẹp của một nam sinh không chỉ được thể hiện qua phong thái bên ngoài mà còn nằm ở trí tuệ, bản lĩnh và cách sống có trách nhiệm.",
-          "Đối với mình, một người trẻ đáng ngưỡng mộ là người vừa có mục tiêu để theo đuổi, vừa có sự khiêm tốn để học hỏi và đủ chân thành để lan tỏa những điều tốt đẹp đến cộng đồng."
-        ],
-        message: "“Tuổi trẻ không phải là khoảng thời gian để chờ đợi sự hoàn hảo, mà là hành trình dám thử thách, dám thể hiện và không ngừng trưởng thành.”"
-      },
-      {
-        sbd: "PCT026005",
-        orderLabel: "Thí sinh nữ • 03",
-        gender: "female",
-        fullName: "Vũ Ngọc Hà My",
-        displayName: "VŨ NGỌC HÀ MY",
-        className: "Lớp 11 chuyên Văn",
-        hometown: "Quảng Nam",
-        birthDate: "21/03/2009",
-        metrics: "164 cm / 48 kg",
-        featuredTalents: ["Thanh nhạc", "Viết văn", "Dẫn chương trình"],
-        talentsFull: "Thanh nhạc, viết văn, dẫn chương trình",
-        hobbies: "Đọc sách, ca hát, viết nhật ký và tham gia hoạt động cộng đồng.",
-        motto: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”",
-        avatarFallback: createPortraitDataUrl("HM", "#c084fc", "#28173d"),
-        intro: [
-          "Xin chào mọi người! Mình là Hà My, hiện đang là học sinh lớp 11 chuyên Văn của Trường THPT Chuyên Phan Chu Trinh.",
-          "Mình là một người yêu thích ngôn ngữ, nghệ thuật và những câu chuyện truyền cảm hứng. Với mình, mỗi trang sách đều mở ra một thế giới mới, giúp mình hiểu hơn về cuộc sống và học cách nhìn nhận mọi thứ bằng sự đồng cảm.",
-          "Ngoài học tập, mình có niềm đam mê với ca hát và các hoạt động văn nghệ. Mình luôn mong muốn được thử sức ở những lĩnh vực mới, gặp gỡ những người bạn thú vị và đóng góp một phần nhỏ bé vào các hoạt động của trường."
-        ],
-        achievements: [
-          "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Nhì cuộc thi Viết văn cấp trường năm 2025.",
-          "Giải Nhì Kỳ môn Ngữ văn thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
-          "Giải Ba cuộc thi Tiếng hát học đường.",
-          "Thành viên Câu lạc bộ Văn học và Nghệ thuật.",
-          "Tích cực tham gia các chương trình thiện nguyện của trường."
-        ],
-        perspective: [
-          "Với mình, nét đẹp học đường không chỉ nằm ở vẻ ngoài mà còn được thể hiện qua cách chúng ta đối xử với mọi người, sự tử tế trong từng hành động và tinh thần cầu tiến trong học tập.",
-          "Một nữ sinh đẹp là người biết yêu thương, tự tin thể hiện cá tính và luôn sẵn sàng lan tỏa những giá trị tích cực đến mọi người xung quanh."
-        ],
-        message: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”"
-      },
-      {
-        sbd: "PCT026006",
-        orderLabel: "Thí sinh nam • 04",
-        gender: "male",
-        fullName: "Nguyễn Đức Anh",
-        displayName: "NGUYỄN ĐỨC ANH",
-        className: "Lớp 12 chuyên Tin",
-        hometown: "Đà Nẵng",
-        birthDate: "15/09/2008",
-        metrics: "177 cm / 65 kg",
-        featuredTalents: ["Lập trình", "Nhiếp ảnh", "Chơi guitar"],
-        talentsFull: "Lập trình, nhiếp ảnh, chơi guitar",
-        hobbies: "Công nghệ, thể thao, âm nhạc và khám phá những điều mới.",
-        motto: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”",
-        avatarFallback: createPortraitDataUrl("ĐA", "#34d399", "#103238"),
-        intro: [
-          "Xin chào mọi người! Mình là Đức Anh, hiện đang là học sinh lớp 12 chuyên Tin của Trường THPT Chuyên Phan Chu Trinh.",
-          "Mình là người yêu thích công nghệ và luôn tò mò về cách mọi thứ vận hành. Đối với mình, lập trình không chỉ là việc tạo ra những dòng mã mà còn là hành trình biến những ý tưởng sáng tạo thành sản phẩm có ích cho mọi người.",
-          "Bên cạnh niềm đam mê công nghệ, mình còn yêu thích nhiếp ảnh và âm nhạc. Mình tin rằng mỗi khoảnh khắc trong cuộc sống đều có một vẻ đẹp riêng và việc ghi lại những khoảnh khắc ấy giúp chúng ta lưu giữ những kỷ niệm đáng quý.",
-          "Đến với cuộc thi Nét Đẹp Học Đường 2026, mình mong muốn được thử thách bản thân, giao lưu với những người bạn mới và thể hiện một hình ảnh nam sinh năng động, tự tin, có trách nhiệm."
-        ],
-        achievements: [
-          "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Nhì cuộc thi Tin học trẻ cấp trường năm 2025.",
-          "Giải Ba cuộc thi Sáng tạo khoa học kỹ thuật cấp trường.",
-          "Giải Nhì Kỳ môn Tin học thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
-          "Thành viên Câu lạc bộ Tin học.",
-          "Tham gia hỗ trợ kỹ thuật cho các chương trình ngoại khóa của trường."
-        ],
-        perspective: [
-          "Mình nghĩ rằng nét đẹp học đường là sự kết hợp giữa tri thức, sự tự tin và lòng trách nhiệm. Một người học sinh không chỉ cần nỗ lực để đạt được thành tích tốt mà còn cần biết sẻ chia, hợp tác và giúp đỡ những người xung quanh.",
-          "Đối với mình, bản lĩnh không phải là luôn đứng ở vị trí dẫn đầu, mà là biết đứng dậy sau mỗi lần thất bại và không ngừng hoàn thiện bản thân."
-        ],
-        message: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”"
-      },
-
-      // --- 15 HỒ SƠ THÍ SINH BỔ SUNG ---
       {
         sbd: "PCT026001",
-        orderLabel: "Thí sinh nữ • 05",
+        orderLabel: "Thí sinh nữ • 01",
         gender: "female",
         fullName: "Nguyễn Ngọc Mai Anh",
         displayName: "NGUYỄN NGỌC MAI ANH",
@@ -2212,7 +2040,7 @@
       },
       {
         sbd: "PCT026002",
-        orderLabel: "Thí sinh nam • 06",
+        orderLabel: "Thí sinh nam • 02",
         gender: "male",
         fullName: "Trần Quốc Bảo",
         displayName: "TRẦN QUỐC BẢO",
@@ -2238,6 +2066,126 @@
           "Nét đẹp học đường là sự kết hợp giữa trí tuệ, bản lĩnh và tinh thần trách nhiệm."
         ],
         message: "“Không ngừng tiến bước, không ngừng hoàn thiện và luôn sống hết mình với tuổi trẻ.”"
+      },
+      {
+        sbd: "PCT026003",
+        orderLabel: "Thí sinh nữ • 03",
+        gender: "female",
+        fullName: "Lê Hoàng Yến Nhi",
+        displayName: "LÊ HOÀNG YẾN NHI",
+        className: "Lớp 11 chuyên Anh",
+        hometown: "Đà Nẵng",
+        birthDate: "12/06/2009",
+        metrics: "166 cm / 49 kg",
+        featuredTalents: ["Piano", "Thuyết trình tiếng Anh", "IELTS 7.5"],
+        talentsFull: "Piano, thuyết trình tiếng Anh",
+        hobbies: "Đọc tiểu thuyết, khám phá văn hóa, du lịch và nhiếp ảnh.",
+        motto: "“Be your own kind of beautiful.”",
+        avatarFallback: createPortraitDataUrl("YN", "#f472b6", "#2b1636"),
+        intro: [
+          "Xin chào mọi người! Mình là Yến Nhi, hiện đang là học sinh lớp 11 chuyên Anh của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là một cô gái yêu thích sự sáng tạo, luôn tò mò trước những điều mới mẻ và đặc biệt có niềm đam mê với ngoại ngữ."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Hùng biện tiếng Anh cấp trường năm 2025.",
+          "IELTS 7.5.",
+          "Thành viên Câu lạc bộ Tiếng Anh."
+        ],
+        perspective: [
+          "Với mình, nét đẹp học đường là sự kết hợp hài hòa giữa tri thức, ngoại hình và tâm hồn."
+        ],
+        message: "“Đừng chỉ cố gắng trở thành một phiên bản đẹp hơn trong mắt người khác, hãy trở thành phiên bản tự tin và rực rỡ nhất của chính mình.”"
+      },
+      {
+        sbd: "PCT026004",
+        orderLabel: "Thí sinh nam • 04",
+        gender: "male",
+        fullName: "Phạm Minh Khôi",
+        displayName: "PHẠM MINH KHÔI",
+        className: "Lớp 12 chuyên Toán",
+        hometown: "Đà Nẵng",
+        birthDate: "08/11/2008",
+        metrics: "179 cm / 67 kg",
+        featuredTalents: ["Guitar", "Bóng rổ", "Tư duy logic"],
+        talentsFull: "Guitar, bóng rổ, tư duy logic.",
+        hobbies: "Đọc sách khoa học, chơi thể thao, lập trình và âm nhạc.",
+        motto: "“Dream big, work hard, stay humble.”",
+        avatarFallback: createPortraitDataUrl("MK", "#60a5fa", "#14294a"),
+        intro: [
+          "Chào mọi người, mình là Minh Khôi, học sinh lớp 12 chuyên Toán, Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là người khá cởi mở, thích khám phá và luôn đặt ra những mục tiêu mới cho bản thân."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Ba học sinh giỏi Toán cấp thành phố năm 2025.",
+          "Giải Nhì cuộc thi Olympic Toán cấp trường.",
+          "Thành viên Câu lạc bộ Bóng rổ."
+        ],
+        perspective: [
+          "Mình tin rằng vẻ đẹp của một nam sinh không chỉ được thể hiện qua phong thái bên ngoài mà còn nằm ở trí tuệ, bản lĩnh và cách sống có trách nhiệm."
+        ],
+        message: "“Tuổi trẻ không phải là khoảng thời gian để chờ đợi sự hoàn hảo, mà là hành trình dám thử thách, dám thể hiện và không ngừng trưởng thành.”"
+      },
+      {
+        sbd: "PCT026005",
+        orderLabel: "Thí sinh nữ • 05",
+        gender: "female",
+        fullName: "Vũ Ngọc Hà My",
+        displayName: "VŨ NGỌC HÀ MY",
+        className: "Lớp 11 chuyên Văn",
+        hometown: "Quảng Nam",
+        birthDate: "21/03/2009",
+        metrics: "164 cm / 48 kg",
+        featuredTalents: ["Thanh nhạc", "Viết văn", "Dẫn chương trình"],
+        talentsFull: "Thanh nhạc, viết văn, dẫn chương trình",
+        hobbies: "Đọc sách, ca hát, viết nhật ký và tham gia hoạt động cộng đồng.",
+        motto: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”",
+        avatarFallback: createPortraitDataUrl("HM", "#c084fc", "#28173d"),
+        intro: [
+          "Xin chào mọi người! Mình là Hà My, hiện đang là học sinh lớp 11 chuyên Văn của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là một người yêu thích ngôn ngữ, nghệ thuật và những câu chuyện truyền cảm hứng."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Viết văn cấp trường năm 2025.",
+          "Giải Nhì Kỳ môn Ngữ văn thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
+          "Giải Ba cuộc thi Tiếng hát học đường."
+        ],
+        perspective: [
+          "Với mình, nét đẹp học đường không chỉ nằm ở vẻ ngoài mà còn được thể hiện qua cách chúng ta đối xử với mọi người, sự tử tế trong từng hành động và tinh thần cầu tiến trong học tập."
+        ],
+        message: "“Vẻ đẹp không nằm ở việc chúng ta giống ai, mà nằm ở việc chúng ta dám tự tin là chính mình và không ngừng tỏa sáng theo cách riêng.”"
+      },
+      {
+        sbd: "PCT026006",
+        orderLabel: "Thí sinh nam • 06",
+        gender: "male",
+        fullName: "Nguyễn Đức Anh",
+        displayName: "NGUYỄN ĐỨC ANH",
+        className: "Lớp 12 chuyên Tin",
+        hometown: "Đà Nẵng",
+        birthDate: "15/09/2008",
+        metrics: "177 cm / 65 kg",
+        featuredTalents: ["Lập trình", "Nhiếp ảnh", "Chơi guitar"],
+        talentsFull: "Lập trình, nhiếp ảnh, chơi guitar",
+        hobbies: "Công nghệ, thể thao, âm nhạc và khám phá những điều mới.",
+        motto: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”",
+        avatarFallback: createPortraitDataUrl("ĐA", "#34d399", "#103238"),
+        intro: [
+          "Xin chào mọi người! Mình là Đức Anh, hiện đang là học sinh lớp 12 chuyên Tin của Trường THPT Chuyên Phan Chu Trinh.",
+          "Mình là người yêu thích công nghệ và luôn tò mò về cách mọi thứ vận hành."
+        ],
+        achievements: [
+          "Học sinh Giỏi năm học 2024–2025.",
+          "Giải Nhì cuộc thi Tin học trẻ cấp trường năm 2025.",
+          "Giải Nhì Kỳ môn Tin học thi chọn Học sinh giỏi Quốc gia THPT 2025 – 2026.",
+          "Thành viên Câu lạc bộ Tin học."
+        ],
+        perspective: [
+          "Mình nghĩ rằng nét đẹp học đường là sự kết hợp giữa tri thức, sự tự tin và lòng trách nhiệm."
+        ],
+        message: "“Thanh xuân đẹp nhất khi chúng ta dám ước mơ, dám hành động và dám tạo nên dấu ấn của riêng mình.”"
       },
       {
         sbd: "PCT026007",
@@ -2317,7 +2265,6 @@
         ],
         achievements: [
           "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Khuyến khích cuộc thi vẽ tranh cấp trường.",
           "Giải Ba môn Hóa học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
           "Giải Nhì văn nghệ học sinh.",
           "Thành viên CLB Môi trường."
@@ -2347,7 +2294,6 @@
         ],
         achievements: [
           "Học sinh Giỏi năm học 2024–2025.",
-          "Giải Nhì Tin học cấp trường.",
           "Giải Nhì môn Tin học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
           "Giải Ba cuộc thi sáng tạo khoa học trẻ.",
           "Thành viên CLB Tin học."
@@ -2378,10 +2324,7 @@
         achievements: [
           "Học sinh Giỏi năm học 2024–2025.",
           "Giải Nhất môn Hóa học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
-          "Giải Nhì Kỳ thi Hóa học Trẻ THPT.",
-          "Giải Nhì Cuộc thi PCTChem.",
           "Giải Nhất cuộc thi MC cấp trường.",
-          "Giải Ba văn nghệ học sinh.",
           "Ban chủ nhiệm CLB Truyền thông."
         ],
         perspective: [
@@ -2527,7 +2470,6 @@
           "Học sinh Giỏi năm học 2024–2025.",
           "Giải Ba môn Vật lý Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
           "Giải Nhì Vật lý cấp trường.",
-          "Giải Ba cầu lông học sinh.",
           "Thành viên CLB Khoa học."
         ],
         perspective: [
@@ -2557,7 +2499,6 @@
           "Học sinh Giỏi năm học 2024–2025.",
           "Giải Nhất cuộc thi thuyết trình địa lý.",
           "Giải Nhất môn Địa lý Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
-          "Giải Nhì cuộc thi dẫn chương trình.",
           "Thành viên CLB Tình nguyện."
         ],
         perspective: [
@@ -2587,7 +2528,6 @@
           "Học sinh Giỏi năm học 2024–2025.",
           "Giải Nhất cuộc thi Tin học cấp trường.",
           "Giải Nhì môn Tin học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
-          "Giải Ba cờ vua học sinh.",
           "Thành viên CLB STEM."
         ],
         perspective: [
@@ -2617,7 +2557,6 @@
           "Học sinh Giỏi năm học 2024–2025.",
           "Giải Nhất môn Toán học Kỳ thi chọn Học sinh giỏi Quốc gia THPT.",
           "Giải Nhì học sinh giỏi Toán cấp trường.",
-          "Giải Nhất cuộc thi văn nghệ học sinh.",
           "Thành viên CLB Âm nhạc."
         ],
         perspective: [
@@ -2637,6 +2576,34 @@
     let isSubmitting = false;
     let isVotingExpired = false;
 
+    // HÀM TÍNH ĐIỂM TỰ ĐỘNG CHO TỪNG THÍ SINH
+    function calculateCandidateScores(sbd, maxVotes) {
+      const base = JUDGE_SCORES[sbd] || { tc1: 0, tc2: 0, tc3: 0 };
+      const avgJudge = (base.tc1 + base.tc2 + base.tc3) / 3;
+      const votes = Number(currentVotes[sbd]) || 0;
+      // Quy đổi lượt vote sang thang điểm 10 so với người cao phiếu nhất
+      const voteScore = maxVotes > 0 ? (votes / maxVotes) * 10 : 0;
+      // Công thức cột 4: (Trung bình cộng 3 cột đầu x 70%) + (Điểm bình chọn x 30%)
+      const finalScore = (avgJudge * 0.7) + (voteScore * 0.3);
+
+      return {
+        tc1: base.tc1,
+        tc2: base.tc2,
+        tc3: base.tc3,
+        avgJudge,
+        votes,
+        voteScore,
+        finalScore
+      };
+    }
+
+    function formatScoreVN(val) {
+      return Number(val || 0).toLocaleString("vi-VN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
     function getAvatarSrc(sbd) {
       const customUrl = MEDIA_CONFIG.avatars[sbd];
       if (customUrl && customUrl.trim()) return customUrl.trim();
@@ -2654,7 +2621,7 @@
 
     function applyMediaConfig() {
       document.getElementById("votingPeriodBadge").innerHTML =
-        `<span>🗓️ Bình chọn:</span> <span class="window-accent">${VOTING_PERIOD_TEXT}</span>`;
+        `<span>🗓️ Cổng bình chọn:</span> <span class="window-accent">${VOTING_PERIOD_TEXT}</span>`;
 
       if (MEDIA_CONFIG.schoolLogoUrl && MEDIA_CONFIG.schoolLogoUrl.trim()) {
         document.getElementById("schoolLogoImg").src = MEDIA_CONFIG.schoolLogoUrl.trim();
@@ -2720,6 +2687,7 @@
           .slice(0, 2)
           .map(item => `<li>${item}</li>`)
           .join("");
+        const jScore = JUDGE_SCORES[c.sbd] || { tc1: 0, tc2: 0, tc3: 0 };
 
         return `
           <article class="candidate-card" id="card-${c.sbd}">
@@ -2746,11 +2714,34 @@
               </div>
               <div class="card-actions">
                 <button class="btn-detail" onclick="openProfileModal('${c.sbd}')">
-                  🔍 Hồ sơ chi tiết
+                  🔍 Hồ sơ
                 </button>
                 <button class="btn-vote" id="btn-${c.sbd}" onclick="openConfirmModal('${c.sbd}', '${c.fullName}')">
                   ★ Bình chọn
                 </button>
+              </div>
+            </div>
+
+            <div class="card-score-strip">
+              <div class="score-mini-item">
+                <span class="score-mini-lbl">TC1</span>
+                <span class="score-mini-val">${formatScoreVN(jScore.tc1)}</span>
+              </div>
+              <div class="score-mini-item">
+                <span class="score-mini-lbl">TC2</span>
+                <span class="score-mini-val">${formatScoreVN(jScore.tc2)}</span>
+              </div>
+              <div class="score-mini-item">
+                <span class="score-mini-lbl">TC3</span>
+                <span class="score-mini-val">${formatScoreVN(jScore.tc3)}</span>
+              </div>
+              <div class="score-mini-item vote-col">
+                <span class="score-mini-lbl">Vote (30%)</span>
+                <span class="score-mini-val" id="card-votescore-${c.sbd}">0,00</span>
+              </div>
+              <div class="score-mini-item final">
+                <span class="score-mini-lbl">Tổng kết</span>
+                <span class="score-mini-val" id="card-finalscore-${c.sbd}">0,00</span>
               </div>
             </div>
 
@@ -2781,6 +2772,8 @@
       const c = CANDIDATES.find(item => item.sbd === sbd);
       if (!c) return;
 
+      const maxVotes = Math.max(...CANDIDATES.map(item => Number(currentVotes[item.sbd]) || 0));
+      const sc = calculateCandidateScores(c.sbd, maxVotes);
       const avatarSrc = getAvatarSrc(c.sbd);
       const introHtml = c.intro.map(p => `<p>${p}</p>`).join("");
       const achHtml = c.achievements.map(a => `<li>${a}</li>`).join("");
@@ -2802,14 +2795,17 @@
         </div>
 
         <div class="detail-info-grid">
-          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Họ và tên</span><strong>${c.fullName}</strong></div>
-          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Số báo danh</span><strong>${c.sbd}</strong></div>
-          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Đơn vị lớp</span><strong>${c.className}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">TC1 (Lan tỏa cộng đồng)</span><strong>${formatScoreVN(sc.tc1)}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">TC2 (Tài năng)</span><strong>${formatScoreVN(sc.tc2)}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">TC3 (Bản lĩnh học đường)</span><strong>${formatScoreVN(sc.tc3)}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Điểm bình chọn (30%)</span><strong style="color:var(--cyan-400);">${formatScoreVN(sc.voteScore)} (${formatNumberVN(sc.votes)} phiếu)</strong></div>
+          <div style="grid-column:1/-1;background:rgba(212,175,55,0.14);padding:8px 12px;border-radius:8px;border:1px solid rgba(246,211,101,0.35);">
+            <span style="color:var(--gold-300);font-size:0.76rem;display:block;">ĐIỂM TỔNG KẾT HIỆN TẠI</span>
+            <strong style="color:var(--gold-400);font-size:1.15rem;">${formatScoreVN(sc.finalScore)} / 10,00</strong>
+          </div>
           <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Quê quán</span><strong>${c.hometown}</strong></div>
-          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Ngày sinh</span><strong>${c.birthDate}</strong></div>
-          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Chiều cao / Cân nặng</span><strong>${c.metrics}</strong></div>
+          <div><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Ngày sinh / Chỉ số</span><strong>${c.birthDate} • ${c.metrics}</strong></div>
           <div style="grid-column:1/-1;"><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Tài năng</span><strong>${c.talentsFull}</strong></div>
-          <div style="grid-column:1/-1;"><span style="color:var(--text-muted);font-size:0.76rem;display:block;">Sở thích</span><strong>${c.hobbies}</strong></div>
         </div>
 
         <div class="detail-block">
@@ -2835,7 +2831,7 @@
         <div class="profile-modal-footer">
           <button class="btn-modal-cancel" onclick="closeProfileModal()">Đóng</button>
           <button class="btn-vote" ${isVotingExpired ? "disabled" : ""} onclick="closeProfileModal(); openConfirmModal('${c.sbd}', '${c.fullName}')">
-            ${isVotingExpired ? "Đã hết thời gian bình chọn" : "★ Bình chọn cho thí sinh này"}
+            ${isVotingExpired ? "Đã đóng cổng bình chọn" : "★ Bình chọn cho thí sinh này"}
           </button>
         </div>
       `;
@@ -2911,14 +2907,14 @@
       el.classList.add("vote-bump");
     }
 
-    function renderLeaderboardAndChart(total) {
-      const ranked = [...CANDIDATES]
+    function renderLeaderboardAndScoreTable(total, maxVotes) {
+      const ranked = CANDIDATES
         .map(c => {
-          const count = Number(currentVotes[c.sbd]) || 0;
-          const pct = total > 0 ? (count / total) * 100 : 0;
-          return { ...c, count, pct };
+          const sc = calculateCandidateScores(c.sbd, maxVotes);
+          const pct = total > 0 ? (sc.votes / total) * 100 : 0;
+          return { ...c, ...sc, pct };
         })
-        .sort((a, b) => b.count - a.count);
+        .sort((a, b) => b.finalScore - a.finalScore || b.votes - a.votes);
 
       const top3 = ranked.slice(0, 3);
       const medals = ["🥇", "🥈", "🥉"];
@@ -2931,28 +2927,33 @@
               <span class="medal-badge">${medals[idx]}</span>
               <div style="min-width:0;">
                 <div class="rank-name">${item.fullName}</div>
-                <div class="rank-sub">${item.sbd} • ${item.className}</div>
+                <div class="rank-sub">${item.sbd} • ${formatNumberVN(item.votes)} phiếu (${formatPercentVN(item.pct)})</div>
               </div>
             </div>
             <div class="rank-right">
-              <div class="rank-votes ${changed ? "vote-bump" : ""}">${formatNumberVN(item.count)}</div>
-              <div class="rank-pct">${formatPercentVN(item.pct)}</div>
+              <div class="rank-votes ${changed ? "vote-bump" : ""}">${formatScoreVN(item.finalScore)}</div>
+              <div class="rank-pct">Điểm tổng kết</div>
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("chartBarsList").innerHTML = CANDIDATES.map(c => {
-        const count = Number(currentVotes[c.sbd]) || 0;
-        const pct = total > 0 ? (count / total) * 100 : 0;
+      document.getElementById("scoreTableBody").innerHTML = ranked.map((item, idx) => {
+        const rankNum = idx + 1;
+        const rowClass = rankNum <= 3 ? "top-row" : "";
         return `
-          <div class="chart-row">
-            <div class="chart-label" title="${c.fullName} (${c.sbd})">${c.sbd} • ${c.fullName}</div>
-            <div class="chart-track">
-              <div class="chart-fill fill-${c.gender}" style="width: ${pct.toFixed(2)}%;"></div>
-            </div>
-            <div class="chart-val">${formatPercentVN(pct)}</div>
-          </div>
+          <tr class="${rowClass}">
+            <td><strong>#${rankNum}</strong></td>
+            <td><strong>${item.sbd}</strong></td>
+            <td class="text-left"><strong>${item.fullName}</strong> <span style="color:var(--text-muted);font-size:0.76rem;">(${item.className})</span></td>
+            <td>${formatScoreVN(item.tc1)}</td>
+            <td>${formatScoreVN(item.tc2)}</td>
+            <td>${formatScoreVN(item.tc3)}</td>
+            <td>${formatScoreVN(item.avgJudge)}</td>
+            <td>${formatNumberVN(item.votes)}</td>
+            <td class="col-vote-score">${formatScoreVN(item.voteScore)}</td>
+            <td class="col-final-score">${formatScoreVN(item.finalScore)}</td>
+          </tr>
         `;
       }).join("");
     }
@@ -2965,7 +2966,7 @@
         if (isVotingExpired) {
           btn.disabled = true;
           btn.classList.remove("voted");
-          btn.innerHTML = "🔒 Đã đóng bình chọn";
+          btn.innerHTML = "🔒 Đã đóng cổng";
         } else if (LIMIT_ONE_VOTE_PER_CANDIDATE && votedList.includes(c.sbd)) {
           btn.disabled = true;
           btn.classList.add("voted");
@@ -2981,28 +2982,38 @@
     function renderVotesUI() {
       const total = CANDIDATES.reduce((sum, c) => sum + (Number(currentVotes[c.sbd]) || 0), 0);
       const prevTotal = CANDIDATES.reduce((sum, c) => sum + (Number(previousVotes[c.sbd]) || 0), 0);
+      const maxVotes = Math.max(...CANDIDATES.map(c => Number(currentVotes[c.sbd]) || 0));
 
       const totalEl = document.getElementById("totalVotesCount");
       totalEl.textContent = formatNumberVN(total);
       if (total !== prevTotal) triggerBumpAnimation(totalEl);
 
       CANDIDATES.forEach(c => {
-        const count = Number(currentVotes[c.sbd]) || 0;
+        const sc = calculateCandidateScores(c.sbd, maxVotes);
         const prevCount = Number(previousVotes[c.sbd]) || 0;
-        const pct = total > 0 ? (count / total) * 100 : 0;
+        const pct = total > 0 ? (sc.votes / total) * 100 : 0;
 
         const voteEl = document.getElementById("votes-" + c.sbd);
         const pctEl = document.getElementById("pct-" + c.sbd);
+        const cardVoteScoreEl = document.getElementById("card-votescore-" + c.sbd);
+        const cardFinalScoreEl = document.getElementById("card-finalscore-" + c.sbd);
+
         if (voteEl) {
-          voteEl.textContent = formatNumberVN(count);
-          if (count !== prevCount) triggerBumpAnimation(voteEl);
+          voteEl.textContent = formatNumberVN(sc.votes);
+          if (sc.votes !== prevCount) triggerBumpAnimation(voteEl);
         }
         if (pctEl) {
           pctEl.textContent = formatPercentVN(pct);
         }
+        if (cardVoteScoreEl) {
+          cardVoteScoreEl.textContent = formatScoreVN(sc.voteScore);
+        }
+        if (cardFinalScoreEl) {
+          cardFinalScoreEl.textContent = formatScoreVN(sc.finalScore);
+        }
       });
 
-      renderLeaderboardAndChart(total);
+      renderLeaderboardAndScoreTable(total, maxVotes);
       updateVoteButtonsState();
 
       const timeStr = new Date().toLocaleTimeString("vi-VN");
@@ -3037,7 +3048,7 @@
         setCountdownDigit("cdHours", "00");
         setCountdownDigit("cdMinutes", "00");
         setCountdownDigit("cdSeconds", "00");
-        badge.textContent = "Đã hết hạn";
+        badge.textContent = "Đã đóng cổng";
         badge.classList.add("closed");
         updateVoteButtonsState();
         return;
@@ -3077,7 +3088,7 @@
           });
           statusText.textContent = "Đã kết nối trực tuyến";
           renderVotesUI();
-          if (manual) showToast("Đã cập nhật số phiếu mới nhất từ hệ thống!");
+          if (manual) showToast("Đã cập nhật số phiếu và điểm số mới nhất!");
         }
       } catch (err) {
         statusText.textContent = "Mất kết nối tạm thời — Đang thử lại...";
@@ -3087,7 +3098,7 @@
 
     function openConfirmModal(sbd, hoTen) {
       if (isVotingExpired) {
-        showToast("Thời gian bình chọn đã kết thúc, chức năng bình chọn đã khóa.", true);
+        showToast("Cổng bình chọn đã đóng lúc 23:59 ngày 10/12/2026.", true);
         return;
       }
 
@@ -3112,7 +3123,7 @@
       if (!pendingCandidate || isSubmitting) return;
       if (isVotingExpired) {
         closeConfirmModal();
-        showToast("Thời gian bình chọn đã kết thúc!", true);
+        showToast("Cổng bình chọn đã đóng!", true);
         return;
       }
 
@@ -3123,7 +3134,7 @@
         currentVotes[sbd] = (currentVotes[sbd] || 0) + 1;
         markAsVoted(sbd);
         renderVotesUI();
-        showToast(`Đã ghi nhận bình chọn cho ${hoTen} (Chế độ thử nghiệm cục bộ).`);
+        showToast(`Đã ghi nhận bình chọn cho ${hoTen} và cập nhật điểm số.`);
         return;
       }
 
@@ -3163,7 +3174,7 @@
           }
           markAsVoted(sbd);
           renderVotesUI();
-          showToast(`Cảm ơn bạn! Đã bình chọn thành công cho ${hoTen}.`);
+          showToast(`Cảm ơn bạn! Đã bình chọn thành công cho ${hoTen} và cập nhật bảng điểm.`);
         } else {
           throw new Error(result.message || "Lỗi đồng bộ");
         }
